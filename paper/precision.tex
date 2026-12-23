@@ -1,0 +1,68 @@
+\section[Prescribed accuracy]{A prescribed accuracy is possible with a new table}\label{sec:precision}
+
+The linear bias used to select an orientation loses a factor of two
+in the mean spin. One can avoid this loss by concentrating the bias
+near a selected direction. The resulting bias need not be a
+polynomial. Only its influence on a fixed finite window needs to vanish.
+
+\begin{lemma}[A concentrated orientation]\label{lem:concentrated}
+Fix $0<\alpha<1/2$. If $69\delta<\alpha/8$, the weight
+\[
+ \Phi_\alpha(M)=(\operatorname{Re}M-1+\alpha)_+
+\]
+has $\pi_n$-expectation bounded below by a positive number depending
+only on $\alpha$, for all allowed reset rates and $n\ge5$.
+Under the normalized tilt the mean spin at each site is real and at
+least $1-\alpha$.
+\end{lemma}
+\begin{proof}
+By \Pref{prop:order}, $\pi_n(1-|M|^2)<\alpha/8$. On
+$|M|\le1-\alpha/2$ the loss $1-|M|^2$ is at least $\alpha/2$.
+Thus the complementary event has probability at least $3/4$.
+Conditional on its positive radius the argument of $M$ is uniform,
+by rotation invariance. On the arc with cosine greater than
+$1-\alpha/4$ the real part then exceeds $1-3\alpha/4$. Hence the
+expected weight is at least $3\alpha/16$ times the normalized length
+of this arc. Conjugation gives reality, and transitivity as in
+\Lref{lem:tilt} identifies each site mean with the tilted mean of $M$.
+The support of the weight gives the claimed bound.
+\end{proof}
+
+\begin{proposition}[Accurate register readings]\label{prop:accurate}
+For each prescribed $0<\alpha<1/2$ a choice of the rule in
+\Tref{thm:A} gives $\mathcal M_\eps\ge1-\alpha$ for every allowed reset
+rate, even when the observable is just the unit spin of register
+$0$. At any site, time and register, with $z$ its unit spin,
+\begin{equation}\label{eq:tail}
+ \Prob\{|\arg(z e^{-\ii\omega t})|\ge u\}
+ \le \frac{\alpha}{1-\cos u},\qquad 0<u\le\pi .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Choose $\delta$ as in \Lref{lem:concentrated} and use its normalized
+tilt. For each fixed window $F$, replace $M$ inside this tilt by the
+same sum omitting $F$, divided by the original volume. Retain the
+original normalizing constant. Since the positive part is
+$1$-Lipschitz, the change in the integral of any observable of norm
+at most one is bounded by
+\[
+ \frac{|F|}{|\Lambda_n|\,\pi_n \Phi_\alpha(M)}.
+\]
+The modified marginal has degree at most $2m$ in every observed angle,
+since the modified tilt depends only on the exterior. It has the same
+weak limit, and coefficientwise convergence as in \Lref{lem:density}
+again produces a polynomial density. Omitting only $x$ gives the
+conditional identity by the proof of \Lref{lem:DLR}. Choose a
+subsequence also for the tilted mean.
+
+Sampling and evolution now apply without change, with each projected
+register having the stated mean. For \eqref{eq:tail} use the
+nonnegative variable $1-\operatorname{Re}(z e^{-\ii\omega t})$,
+whose expectation is at most $\alpha$, and Markov's inequality.
+\end{proof}
+
+
+The choice of $\alpha$ precedes the choice of the table. A small
+one-site error in \eqref{eq:tail} still permits many sites to err
+together. Corollary~\ref{cor:wall} applies \Tref{thm:C} to a half-turn
+of this very orbit.

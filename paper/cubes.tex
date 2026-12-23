@@ -1,0 +1,118 @@
+\section[Two cube partitions]{Two cube partitions give disjoint transfers}\label{sec:cubes}
+
+The static problem is to keep the spatial mean of unit spins away from
+zero while restricting the angular degree of the interaction. We use
+the strategy of Fr\"ohlich, Simon and Spencer
+\cite[Thms.~2.3 and 3.1]{FSS} of bounding nonzero modes to force
+mass into the zero mode. We choose cubes because the interactions between two successive planes then
+separate into independent factors once the two planes are fixed.
+
+\begin{definition}[Cubes, faces and weights]\label{def:cubes}
+Let $\Lambda_n=(\Z/2n\Z)^3$, $n\ge5$, and let $\mathcal V=\{0,1\}^3$.
+For $j\in(\Z/n\Z)^3$ define
+\begin{equation}\label{eq:cubes}
+ X_j=2j+\mathcal V,\qquad Y_j=2j+\one+\mathcal V,\qquad \one=(1,1,1).
+\end{equation}
+The same formulas on the infinite lattice use $j\in\Z^3$. Each cube
+has eight vertices. A face perpendicular to axis $i$ consists of the
+four vertices with a specified $i$th offset. Corresponding vertices
+on opposite faces have identical transverse offsets.
+
+At each site let $\theta_x\in\T=\R/(2\pi\Z)$,
+$z_x=e^{\ii\theta_x}$ and $M=|\Lambda_n|^{-1}\sum_x z_x$. The reference
+measure on each circle is normalized Haar measure $\diff\theta/(2\pi)$.
+A weight $W$ is a strictly positive real trigonometric polynomial on
+$\T^8$, invariant under common rotation, simultaneous angle negation
+and all cube symmetries. Its degree per variable is at most $m$ if every
+frequency vector lies in $[-m,m]^8$. Set
+\begin{equation}\label{eq:dilute}
+ T_\lambda=(1-\lambda)\cdot 1+\lambda W,\qquad
+ 1-\xi\le\lambda_X,\lambda_Y\le1,\quad 0<\xi<1 .
+\end{equation}
+The torus density is proportional to
+$\prod_j T_{\lambda_X}(\theta_{X_j})T_{\lambda_Y}(\theta_{Y_j})$.
+We denote expectation in it by $\E_n$.
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}[x={(1.18cm,0cm)},y={(.60cm,.40cm)},z={(0cm,1.17cm)}]
+\foreach \p/\col in {0/sea,1/rust}{
+ \begin{scope}[shift={(\p,\p,\p)}]
+ \fill[\col!9] (0,0,1)--(1,0,1)--(1,1,1)--(0,1,1)--cycle;
+ \foreach \i in {0,1}\foreach \j in {0,1}{
+ \draw[\col,thick] (0,\i,\j)--(1,\i,\j) (\i,0,\j)--(\i,1,\j) (\i,\j,0)--(\i,\j,1);
+ \foreach \k in {0,1}{\fill[\col] (\i,\j,\k) circle (1.75pt);}
+ }
+ \end{scope}}
+\fill[ink] (1,1,1) circle (2.6pt);
+\node[sea] at (-.36,0,.53) {$X$};
+\node[rust] at (2.36,2,1.53) {$Y$};
+\end{scope}
+\foreach \d/\t/\co/\name in {5.55/0/sea/{2j\ \text{to}\ 2j+1},9.65/1/rust/{2j+1\ \text{to}\ 2j+2}}{
+\begin{scope}[shift={(\d,.13)},scale=.57]
+\begin{scope}
+\clip (-.36,-.36) rectangle (5.36,5.36);
+\foreach \i in {-2,0,2,4}\foreach \j in {-2,0,2,4}{
+\draw[draw=\co,fill=\co!9,thick] (\i+\t-.19,\j+\t-.19) rectangle ++(1.38,1.38);}
+\end{scope}
+\foreach \i in {0,...,5}\foreach \j in {0,...,5}{\fill[ink] (\i,\j) circle (1.55pt);}
+\node[note] at (2.5,-1.04) {$\name$};
+\end{scope}}
+\node[note] at (1.8,-.46) {Incident cubes};
+\end{tikzpicture}
+\caption{The two cubes at a site share just that vertex. The transverse faces at successive steps tile the plane in two ways. Tiles cut at the boundary of the drawing continue periodically.}
+\label{fig:cubes}
+\end{figure}
+
+\begin{lemma}[Geometry]\label{lem:geometry}
+Each family partitions the sites. Each nearest-neighbour edge is in
+exactly one cube among both families. Between two consecutive planes
+perpendicular to an axis, the crossing cubes have disjoint faces
+tiling each plane. The map $i\mapsto 2k+1-i$ in any one coordinate
+preserves each family.
+\end{lemma}
+\begin{proof}
+Along one axis the pairs starting at even positions partition the
+cycle, as do the pairs starting at odd positions. Products of three
+pairs with the prescribed parity give the partitions in \eqref{eq:cubes}.
+The lower coordinate of an oriented positive edge fixes the family
+by parity. The two transverse coordinates then fix the unique face.
+The map interchanges the ends of a reflected pair while preserving
+the parity of its lower coordinate. This proves all four assertions,
+including at the cyclic seam.
+\end{proof}
+
+\begin{proposition}[Order at a fixed cutoff]\label{prop:order}
+For every $0<\delta<1/138$ there are $m,W,\xi$ as in
+Definition~\ref{def:cubes} such that for every $n\ge5$ and every pair
+in \eqref{eq:dilute},
+\begin{equation}\label{eq:order}
+ \E_n|M|^2\ \ge\ 1-69\delta\ >\ \tfrac12 .
+\end{equation}
+\end{proposition}
+
+We prove the proposition at the end of \S\ref{sec:infrared}.
+The proof first controls a weighted spin difference across one face.
+It then assembles these estimates into a single variance bound on
+a plane and sums the resulting bounds for nonconstant modes.
+All finite-dimensional inversions precede the volume limit.
+
+\subsection{Two orders on kernels}
+
+In any of the three cuts of a cube write $l,r\in\T^4$ for the two
+faces in corresponding order. A kernel $T(l,r)$ acts by integration
+in $r$. For self-adjoint operators $T_1\preceq T_2$ means that
+$\langle v,(T_2-T_1)v\rangle\ge0$ for all $v$. Pointwise comparison
+of kernels refers instead to their values at a pair of arguments.
+The notation $\|\cdot\|_{\rm sup}$ for a kernel always means the
+supremum over both arguments.
+
+For example, the kernel identically equal to $1$ is the orthogonal
+projection onto constants. The identity on a nontrivial Fourier
+space has a Dirichlet kernel, which can be negative at some points.
+The plane argument uses operator order to discard a square. It uses
+pointwise order to compare the remaining integral to the partition
+function. We therefore construct an upper kernel in one order whose
+size is controlled in the other.

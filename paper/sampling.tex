@@ -1,0 +1,193 @@
+\section[Sampling and evolution]{Exact grid sums transport the entire law}\label{sec:sampling}
+
+Fix $0<\eps\le\eps_0$ and set $e=\eps$. We first bias the continuum
+torus laws towards one orientation. We then pass to infinite volume
+and evaluate the limiting densities on the grid. The key issue is
+that a conditional identity valid almost everywhere need not hold at
+a particular grid point. Polynomial densities and continuity will give
+the required pointwise identity before we differentiate.
+
+\subsection{Selecting the orientation}
+
+For a phase $\phi\in\T$ let $\pi_{n,\phi}$ have density
+$1+\operatorname{Re}(e^{-\ii\phi}M)$ relative to $\pi_n$.
+A common angle rotation leaves the flags unchanged.
+
+\begin{lemma}[First moment under the tilt]\label{lem:tilt}
+These are probability measures, obtained by rotating $\pi_{n,0}$ by
+$\phi$. At every site $x$ they satisfy
+\begin{equation}\label{eq:tilt}
+ \pi_{n,\phi} z_x=\tfrac12 e^{\ii\phi}\pi_n|M|^2,\qquad
+ \pi_n|M|^2\ge\tfrac12 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The density is nonnegative because $|M|\le1$. Rotation invariance
+gives $\pi_n M=\pi_n M^2=0$, so the density integrates to one and
+its effect on the first moment of $M$ is exactly the right side of
+\eqref{eq:tilt}. Even translations and the separate coordinate
+reflections $a\mapsto1-a$ preserve the weight and the tilt. They act
+transitively, since reflection changes the corresponding parity and
+even shifts then reach every site of the chosen parity. Thus the
+expectation at each site equals that of the spatial average.
+\Lref{lem:dilution} and \Pref{prop:order} give the lower bound.
+\end{proof}
+
+Extend each torus configuration periodically. By compactness choose
+a sequence $n\to\infty$ along which $\pi_{n,0}$ converges weakly to
+a law $\pi_{\infty,0}$ on the infinite lattice and
+$\pi_n|M|^2/2$ converges to a number $\mathcal M_\eps$. Rotation yields
+the limits $\pi_{\infty,\phi}$ along this same sequence for every
+$\phi$. They are invariant under translations by $2\Z^3$.
+Equation~\eqref{eq:tilt} gives $\mathcal M_\eps\ge1/4$.
+
+\begin{lemma}[Finite-dimensional densities]\label{lem:density}
+For each finite $F$ and fixed assignment $i_F$ of flags, the
+$\pi_{\infty,0}$ marginal has a nonnegative density
+$g_F(\theta_F,i_F)$ relative to Haar measure and counting measure.
+It is a trigonometric polynomial of degree at most $2m$ in each angle.
+The density at phase $\phi$ is
+$g_{F,\phi}(\theta_F,i_F)=g_F(\theta_F-\phi\one,i_F)$.
+\end{lemma}
+\begin{proof}
+When $n$ is large enough that $F$ embeds in the torus, exactly two
+cube factors involve each observed angle. The untilted degree there
+is at most $2m$, and integrating out the exterior preserves this
+bound. The tilt raises the possible degree to $2m+1$. For each fixed
+$F$ the Fourier support is therefore contained in a fixed finite set.
+Weak convergence gives convergence of every coefficient by testing
+against a character times the flag indicator. The densities converge
+uniformly and the limit represents the weak limit.
+
+Only the summand involving $z_x$ or $\bar z_x$ in the tilt can give
+degree $2m+1$ in $\theta_x$. Each such coefficient has modulus at
+most $|\Lambda_n|^{-1}$ by integration against the untilted
+probability. These modes vanish in the limit. Rotation gives the last
+identity.
+\end{proof}
+
+\subsection{Passing the one-site conditional to the limit}
+
+Let $\mathcal C_x$ be the union of the two incident cubes at $x$.
+Let $\mathcal K_x$ replace the pair at $x$ by the continuous
+conditional of \Lref{lem:conditional} with all other variables
+held fixed. Denote the exterior of $x$ in a window $G$ by $G^-=G\setminus\{x\}$.
+
+\begin{lemma}[Pointwise conditional identity]\label{lem:DLR}
+For every finite $G\supseteq\mathcal C_x$ and all angles and flags
+in that window,
+\begin{equation}\label{eq:DLR}
+ g_{G,\phi}(\theta_G,i_G)
+ =g_{G^-,\phi}(\theta_{G^-},i_{G^-})
+       \frac{q p_{i_x,\theta_x}(\eps)}{Z(\eps)} .
+\end{equation}
+The local vector and its normalizer use the actual neighbouring
+angles, with no phase shift in their arguments.
+\end{lemma}
+\begin{proof}
+On the torus, for a continuous local function $b$, replace the tilt
+by
+\[
+ \Phi^{(x)}=1+\operatorname{Re}\left(e^{-\ii\phi}
+             |\Lambda_n|^{-1}\sum_{y\ne x} z_y\right).
+\]
+It depends only on the exterior of $x$. For all large $n$, taking
+the one-site conditional of $\pi_n$ gives
+$\pi_n(\Phi^{(x)} b)=\pi_n(\Phi^{(x)}\mathcal K_x b)$.
+The cost of restoring the original tilt on both sides is at most
+$2\|b\|_\infty/|\Lambda_n|$. Strict positivity of the normalizer
+and continuity of the weights make $\mathcal K_x b$ continuous and
+local. Passing to the limit gives
+$\pi_{\infty,\phi} b=\pi_{\infty,\phi}\mathcal K_x b$.
+
+Take $b$ to be a product of a continuous function at $x$ and a
+continuous function on $G^-$. The identity for their integrals,
+using \Lref{lem:conditional}, gives \eqref{eq:DLR} almost everywhere.
+Both sides are continuous for each flag assignment. Haar measure has
+full support, so they agree everywhere. Common rotation of the two
+cubes leaves all multipliers unchanged. This is why the actual angles
+give the same conditional at every phase.
+\end{proof}
+
+\subsection{Sampling the law}
+
+\begin{proposition}[Exact sampling]\label{prop:grid}
+There is a probability law $\sigma_\phi$ on
+$(\mathcal I\times\mathcal G_q)^{\Z^3}$ with finite masses
+\begin{equation}\label{eq:grid}
+ \sigma_\phi(h_F,i_F)=q^{-|F|}g_F(h_F-\phi\one,i_F).
+\end{equation}
+Its one-site spin expectation at every site is $\mathcal M_\eps e^{\ii\phi}$.
+In a window as in \Lref{lem:DLR}, the central mass vector is the
+exterior mass times $p(\eps)/Z(\eps)$.
+\end{proposition}
+\begin{proof}
+The masses are nonnegative. Sum one coordinate first, including its
+flag. Exact quadrature integrates every retained mode since $2m<q$.
+The resulting density agrees with that of the smaller window
+everywhere by continuity. Iteration gives consistency and total mass
+one. The extension theorem on a countable product gives the law.
+For the first moment multiply the density by $e^{\ii h_x}$ before
+summing. Now the degree is at most $2m+1<q$, which explains the
+extra grid point required for this step. Thus the moment is unchanged
+from the continuum limit. Multiplying \eqref{eq:DLR} by $q^{-|G|}$
+proves the vector assertion even where the exterior has zero mass.
+\end{proof}
+
+\subsection{All cylinder derivatives}
+
+\begin{proposition}[Evolution in a layer]\label{prop:layer}
+Use the local matrices of \Pref{prop:rates} and independent
+rate-$\eps$ replacements with distribution $\rho$. If $P_t^{\rm lay}$
+is the resulting layer semigroup, then for every $\phi$ and $t\ge0$,
+\[
+ \sigma_\phi P_t^{\rm lay}=\sigma_{\phi+\omega t}.
+\]
+\end{proposition}
+\begin{proof}
+Fix a cylinder assignment on $F$ and take
+$G=\bigcup_{x\in F}\mathcal C_x$. First pin a full assignment on $G$.
+For $x\in F$, hold the other variables in $G$ fixed and regard the
+masses as a column indexed by the state at $x$. The contribution of
+updates at $x$ is obtained by multiplying that column by $Q+\eps N$.
+At the pinned central value this gives, with $\psi=\phi+\omega t$,
+\begin{align*}
+ \frac{\sigma_\psi(h_{G^-},i_{G^-})}{Z(\eps)}
+       \big[(Q+\eps N)p(\eps)\big]_{i_x,h_x}
+ &=-\omega\frac{\sigma_\psi(h_{G^-},i_{G^-})}{Z(\eps)}
+                  \partial_{h_x}p_{i_x,h_x}(\eps)\\
+ &=-\omega q^{-|G|}\partial_{h_x}g_{G,\psi}(h_G,i_G).
+\end{align*}
+The first equality is \eqref{eq:flux}. For the second we differentiate
+the continuous identity \eqref{eq:DLR} before evaluating at the grid.
+The exterior density and the normalizer are independent of the
+central angle.
+
+Sum over the variables of $G\setminus F$. Quadrature in those
+variables remains exact after differentiation in $h_x$, so the
+result is $-\omega q^{-|F|}\partial_{h_x}g_{F,\psi}$. Sites outside
+$F$ have zero effect on its indicator. Summing over $x\in F$ now gives
+\[
+ -\omega q^{-|F|}\sum_{x\in F}\partial_{h_x}g_F(h_F-\psi\one,i_F)
+   =\frac{\diff}{\diff t}\sigma_{\phi+\omega t}(h_F,i_F).
+\]
+This verifies the forward equation on the entire cylinder algebra,
+including events that observe several sites of the same cube.
+\Lref{lem:unique} identifies the law.
+\end{proof}
+
+\paragraph{The Gibbs specification of a layer.}
+For fixed $\eps$, restrict the positive factors of
+Definition~\ref{def:flags} to the grid. In a finite region, normalize
+the product of all factors meeting it with the exterior fixed. These
+kernels give a finite-range specification, two-periodic in space.
+Finiteness and positivity give a uniform positive lower bound on its
+single-site probabilities. By \Pref{prop:grid} each $\sigma_\phi$
+has exactly these single-site conditionals. Indeed the window identity
+holds against every exterior cylinder. Given the exterior of any finite
+region, successive single-site resampling preserves its conditional law
+almost surely. A full sweep has a strictly positive transition matrix
+and preserves the normalized product, so uniqueness gives the full
+Gibbs condition. The uniform mixture
+$\int_0^{2\pi}\sigma_\phi\,\diff\phi/(2\pi)$ is Gibbs by linearity
+and stationary by \Pref{prop:layer}.

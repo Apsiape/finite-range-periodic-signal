@@ -1,0 +1,128 @@
+\section[Spatial spread of a response]{A periodic response must spread in space}\label{sec:response}
+
+A second constraint concerns the response of a local reading to
+changes of rate far back in its history. This argument is independent
+of the high-accuracy construction. In particular it gives a conditional
+way of excluding periodic behaviour in the plane.
+
+Let $\mu_t$ be a periodic orbit for a bounded finite-range rule as
+in Assumption~\ref{as:base}, extended periodically to $t\in\R$.
+Write $P_s,L=\sum_x L_x$ for its full semigroup and generator,
+including any noise. Let $\gamma_*$ be a common attempt rate.
+For a real local observable $b$ write $u_b(t)=\mu_t b$. If this
+function is nonconstant, shift the time origin to have $u_b'(0)\ne0$.
+Define
+\begin{equation}\label{eq:response}
+ g_s=P_s b,\qquad a_x(s)=\mu_{-s} L_x g_s,\qquad
+ \mathcal Q_x(g)=L_x(g^2)-2gL_xg .
+\end{equation}
+The quantity $a_x(s)$ is the derivative per unit duration from
+speeding the attempts at $x$ at time $-s$ before reading at zero.
+
+\begin{lemma}[Legitimacy of the generator sums]\label{lem:domain}
+On each $0\le s\le T<\infty$, the sums of $L_x g_s$ and $L_x(g_s^2)$
+converge absolutely in supremum norm, uniformly in $s$.
+The functions $g_s$ and $g_s^2$ belong to the generator domain with
+these sums as their generators.
+\end{lemma}
+\begin{proof}
+Let $F$ support $b$ and write $\operatorname{osc}_x g$ for the largest
+change when only the value at $x$ is varied. By coupling the histories
+from two such configurations, \Lref{lem:paths} gives
+\[
+ \operatorname{osc}_x g_s\le 2\|b\|_\infty |F|
+ \sum_{j\ge\lceil\operatorname{dist}_\infty(x,F)/\max(1,D)\rceil}
+                  (N_{\rm in} \gamma_* T)^j/j!,
+ \qquad N_{\rm in}=|B_D| .
+\]
+For the square multiply this bound by $2\|b\|_\infty$.
+The number of sites within $j\max(1,D)$ of $F$ grows at most
+polynomially in $j$, so the bounds are summable, with
+$\|L_x g\|_\infty\le \gamma_*\operatorname{osc}_x g$.
+
+Thus both functions have summable oscillations and belong to the
+core in Liggett \cite[Ch.~I, Thm.~3.9(b),(d)]{Liggett}.
+For a direct verification, freeze the exterior of $B_k$ at a fixed configuration
+in the arguments of each function. The uniform error is bounded
+by the sum of the exterior oscillations, by continuity and successive
+coordinate changes. It decays faster than any negative power of
+$k$ for fixed $T$. The local generator errors summed over $B_k$
+are at most $2\gamma_*|B_k|$ times that error, and the omitted generator
+tail tends to zero by the preceding bound. The local functions
+satisfy the integrated semigroup identity. Passing to the uniform
+limit there and differentiating at time zero by strong continuity
+proves the domain assertions.
+\end{proof}
+
+\begin{proposition}[Integrated response]\label{prop:response}
+For the response in \eqref{eq:response},
+\begin{equation}\label{eq:energy}
+ \sum_x a_x(s)=u_b'(0),\qquad
+ \int_0^\infty\sum_x |a_x(s)|^2\,\diff s
+      \le \gamma_*\Var_{\mu_0} b .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The semigroup property gives
+$\mu_{-s}P_u g_s=u_b(u)$ for $u\ge0$. Differentiate at zero and
+use \Lref{lem:domain}. Periodicity permits the same derivative at
+any origin by starting the evolution earlier. At an individual site
+$\mathcal Q_x(g)$ is the attempt rate times the mean squared change
+of $g$ in one attempt. Hence
+$|L_x g|^2\le \gamma_*\mathcal Q_x(g)$ by Cauchy--Schwarz.
+
+For $0\le s\le T$ write $\mu_{-s}=\mu_{-T}P_{T-s}$.
+Differentiating $P_{T-s}$ gives the negative generator term, while
+$\partial_s g_s=Lg_s$. Thus
+\begin{align*}
+ \frac{\diff}{\diff s}\mu_{-s}(g_s^2)
+ &=\mu_{-s}(2g_s Lg_s)-\mu_{-s}L(g_s^2)\\
+ &=-\sum_x\mu_{-s}\mathcal Q_x(g_s).
+\end{align*}
+The product rule is justified by the uniform sums on bounded intervals
+and norm differentiability of $P_s b$. Jensen's inequality gives
+$|a_x(s)|^2\le \gamma_*\mu_{-s}\mathcal Q_x(g_s)$.
+Integration to $T$ bounds the integral by
+$\gamma_*[\mu_0 b^2-\mu_{-T}(g_T^2)]$. Since
+$\mu_{-T}g_T=\mu_0 b$, this is at most $\gamma_*\Var_{\mu_0} b$.
+Let $T$ increase to infinity.
+\end{proof}
+
+\begin{corollary}[Conditional exclusion]\label{cor:spread}
+No measurable family of finite sets $E_s$ of cardinality at most
+$Cs\log s$ for all sufficiently large $s$ can satisfy
+$\left|\sum_{x\in E_s}a_x(s)\right|\ge c>0$ throughout that tail.
+In particular, a bound
+$\sum_{x\notin E_s}|a_x(s)|<|u_b'(0)|/2$ on such a tail would
+exclude the proposed nonconstant orbit.
+\end{corollary}
+\begin{proof}
+Cauchy--Schwarz would give
+$\sum_x |a_x(s)|^2\ge c^2/(Cs\log s)$, which has divergent integral.
+Use the first identity of \eqref{eq:energy} for the second assertion.
+\end{proof}
+
+\begin{corollary}[One dimension]\label{cor:line}
+In dimension one every periodic law under Assumption~\ref{as:base}
+is stationary.
+\end{corollary}
+\begin{proof}
+A nonconstant orbit changes some cylinder probability. Use its
+indicator for $b$ and shift the origin as above. Take
+$E_s=\{x:\operatorname{dist}_\infty(x,F)\le Ks\}$, with
+$K>2\exp(1)N_{\rm in}\gamma_*\max(1,D)$. In \Lref{lem:domain} put $T=s$.
+For sites outside $E_s$, only $j>Ks/\max(1,D)$ contribute and
+$(N_{\rm in}\gamma_*s)^j/j!\le 2^{-j}$. Each $j$ counts at most
+$|F|(2j\max(1,D)+1)$ sites. The tail of this summable series
+tends to zero, so $\sum_{x\notin E_s}|a_x(s)|=o(1)$ as $s\to\infty$.
+Since $|E_s|=O(s)$, this contradicts Corollary~\ref{cor:spread}.
+\end{proof}
+
+This recovers the exclusion of periodic behaviour on the line
+by a response estimate. For the earlier one-dimensional
+limit-point results of Mountford and Ram\'irez--Varadhan see
+\cite[p.~2]{KJ}. In two dimensions a moving disc of radius $O(\sqrt{s\log s})$ has
+the required size. A finite propagation estimate alone allows a
+disc of radius proportional to $s$, whose area is too large. Thus the
+missing assertion for this approach is a concentration estimate on
+the response, with any motion of the centre allowed.

@@ -1,0 +1,194 @@
+\section[Stability of a homogeneous bit]{Oriented voting retains a homogeneous bit}\label{sec:planar}
+
+We turn to the planar result. The static input is continuous-time
+stability of the north-east-centre majority rule. Gray
+\cite[Ch.~18]{Gray} developed a continuous-time form of Toom's
+stability theorem with a condition on spatial shifts. For the particular
+orientation needed here we give a direct reduction to discrete Toom
+stability. We first specify three sufficient sets of blocks, estimate
+the probability that one of their implications fails, and check the
+dependence assumption of the discrete theorem.
+
+\subsection{Sufficient sets in one time interval}
+
+Fix a bit $\mathfrak b$ and call a block good if all its bits are
+$\mathfrak b$. For an integer $w\ge1$ use the partition
+$\mathcal B(j)=wj+\{0,\ldots,w-1\}^2$ of the plane, indexed by $j\in\Z^2$.
+Use consecutive half-open time intervals of length $16w$. In block
+coordinates write $E=(1,0)$, $N'=(0,1)$ and $K_0=128$.
+
+\begin{definition}[Sufficient sets]\label{def:strips}
+The three sets of input blocks for the output at the origin are
+\begin{align*}
+ S_E&=\{iE:0\le i\le K_0\},\\
+ S_N&=\{iN':0\le i\le K_0\},\\
+ S_{EN}&=\{iE:1\le i\le K_0+1\}
+       \cup\{iN':1\le i\le K_0+1\}.
+\end{align*}
+At block $j$ translate the three sets by $j$. We use the first two
+to protect an already good block, and the third to fill it from its
+eastern and northern faces.
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.65cm,y=.65cm]
+\foreach \p/\lab in {0/S_E,7.4/S_N,14.8/S_{EN}}{
+\begin{scope}[shift={(\p,0)}]
+\foreach \j in {0,1,2,3,4}{
+ \draw[ink!35] (\j,0) rectangle ++(1,1);
+ \draw[ink!35] (0,\j) rectangle ++(1,1);}
+\node[note] at (2.5,-.72) {$\lab$};
+\end{scope}}
+\foreach \j in {0,1,2,3}{
+ \draw[draw=sea,fill=sea!16] (\j,0) rectangle ++(1,1);
+ \draw[draw=sea,fill=sea!16] (7.4,\j) rectangle ++(1,1);
+ \draw[draw=sea,fill=sea!16] (15.8+\j,0) rectangle ++(1,1);
+ \draw[draw=sea,fill=sea!16] (14.8,\j+1) rectangle ++(1,1);}
+\foreach \p in {0,7.4,14.8}{
+ \draw[rust,very thick] (\p,0) rectangle ++(1,1);
+ \node[font=\scriptsize] at (\p+.5,.5) {$0$};}
+\draw[flow] (16.65,.5)--(15.99,.5);
+\draw[flow] (15.3,1.85)--(15.3,1.18);
+\end{tikzpicture}
+\caption{Green blocks must be good at the input. The outlined block is the output. Strip lengths are shortened to $K_0=3$ for the drawing. The third set allows an arbitrary initial output block.}
+\label{fig:strips}
+\end{figure}
+
+\begin{lemma}[Protection along a strip]\label{lem:strip}
+Assume no resets occur in the strip $S_E$ during one interval and
+its blocks start good. A loss of $\mathfrak b$ in the first block
+requires a chain of at least $K_0w$ ordered votes along a row.
+The probability of the corresponding vote event is at most
+\[
+ w^2\frac{(16w)^{K_0w}}{(K_0w)!}.
+\]
+The same estimate holds for a vertical strip and for either strip
+shifted by one block along its axis.
+\end{lemma}
+\begin{proof}
+At the first loss at a given site, its own previous value was good.
+Both the eastern and northern inputs must therefore be wrong.
+In particular, the site immediately east has lost its bit strictly
+earlier if it lies in the strip. Continue east from that site until
+leaving the strip. The first block has $w^2$ possible starting sites
+and each has at least $K_0w$ votes in this ordered sequence.
+For each start use the initial $K_0w$ sites of the sequence and
+integrate their unit-rate marks over the ordered time simplex.
+Taking a union bound over the $w^2$ starts proves the assertion.
+Following the northern input proves the vertical case.
+\end{proof}
+
+\begin{lemma}[Filling from two faces]\label{lem:fill}
+Use the actual votes in $\mathcal B(0)$, with no resets there and with
+constant good exterior values on its east and north faces. There is
+a vote event of probability at most
+$2^{2w+1}2^{2w}e^{-8w}$ outside which the block ends good for every
+initial state in the block.
+\end{lemma}
+\begin{proof}
+Give the two boundary faces completion time zero. For an interior
+site assign the first vote time after the maximum of the completion
+times of its east and north parents, using an extension of the votes
+beyond the interval if necessary. At that time the site becomes
+permanently good for the prescribed boundaries. Whether all assigned
+times fall in the interval can be decided from its marks alone.
+
+Process the levels $x_1+x_2$ in decreasing order. Condition on all
+vote processes at strictly higher levels. This fixes the starting
+times for the current waits without observing any of their Poisson
+processes. Each wait from its now fixed start has the exponential
+law by stationary independent increments.
+Conditional on the higher levels the new waiting times at that
+level are independent unit exponentials with a law independent of
+the conditioning. All waiting times in this recursion are therefore
+independent. The southwest completion time dominates all others and
+is the maximum of path sums of at most $2w$ such exponentials.
+There are at most $2^{2w+1}$ paths. For a single path the exponential
+moment at $1/2$ is at most $2^{2w}$, which gives the stated bound
+for exceeding $16w$.
+\end{proof}
+
+\begin{lemma}[A dependent error estimate]\label{lem:slab}
+There are bad events indexed by space-time blocks, depending only
+on the marked Poisson diagrams in the indicated interval, such that
+outside the event any one of the three all-good input sets forces a
+good output. For any finite list $H$ of distinct indices their joint
+bad probability is at most $p_w^{|H|/(K_0+3)^2}$, where one may take
+\begin{equation}\label{eq:slab}
+ p_w=\min\left\{1,\
+ 4w^2\frac{(16w)^{K_0w}}{(K_0w)!}
+ +2^{4w+1}e^{-8w}+16(2K_0+3)\eps w^3\right\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Exclude the four traversal events of \Lref{lem:strip}, the filling
+failure of \Lref{lem:fill}, and all resets in the union of the
+$2K_0+3$ blocks. The union bound gives \eqref{eq:slab}. The first
+two sufficient sets now protect the target throughout the interval.
+For the third, the shifted strips protect its eastern and northern
+neighbours throughout. The filling implication then applies.
+
+Colour the spatial block indices by both coordinates modulo $K_0+3$.
+Within any one colour the diagram regions of distinct blocks in a
+fixed interval are disjoint. Different intervals use independent
+increments. A largest colour class in $H$ contains at least
+$|H|/(K_0+3)^2$ indices, so requiring just those events gives the bound.
+\end{proof}
+
+\subsection{Discrete stability gives a uniform time estimate}
+
+\begin{proposition}[Homogeneous storage]\label{prop:storage}
+Starting the planar rule of \Tref{thm:B} from either constant bit,
+the probability that a given site differs from that bit is at most
+$d_0(\eps)$ at every time, where $d_0(\eps)\to0$ as $\eps\downarrow0$.
+\end{proposition}
+\begin{proof}
+Encode good blocks by zero. Define an auxiliary
+binary cellular automaton with deterministic update at the origin
+\[
+ \Psi(\sigma)=\bigwedge_{S'\in\{S_E,S_N,S_{EN}\}}
+                        \bigvee_{j\in S'}\sigma_j .
+\]
+For every deterministic initial block configuration use this recursion
+with the same input-independent field of bad events. At each bad event
+force the output to one. A finite space-time cylinder depends on only
+finitely many initial bits and events. Mixing over the initial law thus
+defines a weakly continuous affine map to trajectory laws with that
+initial marginal. For every input, deviations from $\Psi$ at all indices
+in a finite set $H$ require all their bad events. By \Lref{lem:slab}
+the probability is at most $\varrho^{|H|}$ with
+$\varrho=p_w^{1/(K_0+3)^2}$. This verifies the perturbation definition
+in G\'acs and T\"orm\"a \cite[pp.~2--3]{GT}.
+
+The rule is monotone, with both constants fixed. The three sets are
+zero-forcing sets. The convex hulls of the first two meet only at the
+origin, while the hull of the third lies in $x_1+x_2\ge1$. Each
+forcing set contains a minimal one, so the intersection of the minimal
+forcing hulls lies in this empty intersection. Toom's binary criterion
+\cite[\S IV, Thms.~5--6]{Toom}, in the formulation of
+\cite[Defs.~2, 5--6 and Prop.~8, pp.~3, 5--6]{GT}, gives stability.
+
+Now start the auxiliary process from zero and the votes from the
+constant bit. By monotonicity and \Lref{lem:slab} the auxiliary bit
+dominates the indicator of a nongood block at each endpoint, by
+induction. Definition~2 of \cite{GT} bounds its one-site error
+uniformly in discrete time by a quantity tending to zero with
+$\varrho$. Translation gives the same bound at every block.
+
+Take $w=\lceil\eps^{-1/4}\rceil$. Using $(K_0w)!\ge(K_0w/\exp(1))^{K_0w}$, the first term in
+\eqref{eq:slab} is bounded by $4w^2(16\exp(1)/K_0)^{K_0w}$.
+The exponential term tends to zero and $\eps w^3\to0$. Thus the
+estimate holds at all interval endpoints. Finally the continuous-time
+rule is attractive by using the same votes and reset values in two
+ordered configurations. From the least configuration its law is
+stochastically nondecreasing by the semigroup property, and from
+the greatest it is nonincreasing. The next endpoint bounds the
+marginal error at any intermediate time.
+\end{proof}
+
+With this choice of $w$, the reset term in \eqref{eq:slab} alone
+is at least $4144\eps^{1/4}$. Thus $p_w<1$ requires
+$\eps<4144^{-4}$, about $3.4\cdot10^{-15}$, before taking the
+$17161$st root to obtain the perturbation parameter.
+Stability gives no explicit rate for $d_0$ in this argument.

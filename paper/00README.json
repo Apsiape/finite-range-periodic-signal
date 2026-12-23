@@ -1,0 +1,61 @@
+{
+  "spec_version": 1,
+  "process": {
+    "compiler": "pdflatex"
+  },
+  "texlive_version": "2025",
+  "sources": [
+    {
+      "filename": "main.tex",
+      "usage": "toplevel"
+    },
+    {
+      "filename": "anc/README.md",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/env_check.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/flux.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/forward_equation_check.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/local_schur_check.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/modes.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/plane_identity_check.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/rate_test.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/rates_independent.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/rule.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/transfer_test.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "abstract.txt",
+      "usage": "ignore"
+    }
+  ]
+}

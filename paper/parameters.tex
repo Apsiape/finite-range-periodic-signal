@@ -1,0 +1,191 @@
+\section[A finite rule]{A finite prescription for the rule}\label{sec:parameters}
+
+The proof uses a smooth kernel to choose the polynomial in
+\eqref{eq:W}. For a machine-readable description one can also stop
+the edge sums before forming the product. We give conservative bounds
+for one such choice. They provide a finite specification even though
+expanding the table is impractical.
+
+\subsection{A polynomial with rational Fourier coefficients}
+
+Take $\delta=1/150$ and set
+\begin{align}
+ t_0&=4095/4096,\qquad b_j=t_0^{j^2},\qquad
+ \beta=-1/(2\log t_0),\nonumber\\
+ L_0&=2^{16384},\quad m=3L_0+2,\quad q=8L_0,\quad
+ n_0=1+m,\qquad \eta=n_0^{-40},\label{eq:concrete}\\
+ G_*&=2^{168},\qquad \xi=\eta/[8(G_*+1)].\nonumber
+\end{align}
+Let $T^{(L_0)}$ replace every edge kernel in $T_\infty$ by
+$\sum_{|j|\le L_0}t_0^{j^2} e^{\ii jt}$. Define
+\[
+ W_{\rm fin}=T^{(L_0)}+\eta\sum_i J_i .
+\]
+Every vertex meets three edges, so the product has degree at most
+$3L_0$ per variable. The two extra modes in $m$ allow multiplication
+by a squared difference. In particular $q>2m+1$.
+
+\begin{lemma}[Tail and size estimates]\label{lem:tails}
+For the parameters \eqref{eq:concrete},
+\[
+ 2^{-196608}<T_\infty(l,r)\le G_*,\qquad
+ \|T^{(L_0)}-T_\infty\|_{\rm sup}<\eta/8,\qquad
+ \sinh(1/\beta)<\delta/8.
+\]
+\end{lemma}
+\begin{proof}
+The bounds $x\le-\log(1-x)\le x/(1-x)$ give
+$4095/2\le\beta\le2048$. In \eqref{eq:heat} the nearest Gaussian
+alone exceeds $\exp(-10240)>2^{-16384}$, using $\pi^2<10$
+and $\log2>5/8$. Each edge sum, including its truncation, is
+bounded in modulus by $1+2t_0/(1-t_0)<2^{14}$.
+Taking twelve factors gives the first bounds. Also
+$\sinh(1/\beta)=(t_0^{-2}-t_0^2)/2<1/1200$.
+
+The absolute tail of one edge is at most
+$2t_0^{L_0+1}/(1-t_0)\le2^{13-L_0/4096}$ by $j^2\ge j$ for $j>0$.
+Telescoping the product costs at most $12\cdot2^{154}$.
+Since $n_0<2^{16387}$ and $L_0/4096>174+40\cdot16387$,
+this error is below $\eta/8$.
+\end{proof}
+
+\begin{proposition}[A finite-sum witness]\label{prop:witness}
+The weight $W_{\rm fin}$ with \eqref{eq:concrete} satisfies
+\Lref{lem:local} and \Pref{prop:order}. In particular it can be used
+in \Tref{thm:A}.
+\end{proposition}
+\begin{proof}
+Use $T=\lambda W_{\rm fin}+(1-\lambda)\cdot1$ for the allowed
+$\lambda$. The truncated product is supported on $\HH_m$ in every
+cut. Because integration uses probability measure, an operator norm
+is bounded by the supremum of its kernel. Thus the loss in replacing
+$P T_\infty P$ by
+$\lambda T^{(L_0)}+(1-\lambda)\cdot1$ in operator order is at most
+$\eta/8+\xi(1+G_*)\le\eta/4$.
+The correction contributes at least $\lambda\eta I$. Since
+$\lambda\ge3/4$, we have
+\[
+ T\succeq P T_\infty P+(\eta/2)I,\qquad
+ \|T-T_\infty\|_{\rm sup}\le 50n_0^4\eta .
+\]
+For the second bound use $3(2m+1)^4\le48n_0^4$. It also gives
+strict pointwise positivity by \Lref{lem:tails}. All symmetries
+are preserved.
+
+Repeat the block addition in \Lref{lem:local} with $\eta/2$ in
+place of $\eta$. For $\|c\|_2=1$, projection costs at most
+$2^8n_0^8$ and $|\Delta F|\le4$, hence
+\[
+ \|E\|_{\rm sup}\le2^{16}n_0^{12}\eta,\qquad
+ \|B-P B_\infty P\|_{\rm sup}\le2^{18}n_0^{12}\eta .
+\]
+The right side of \eqref{eq:sharp} times $T^{(L_0)}$ is fixed by
+projection and differs from $H_\infty$ by at most $\eta/8$.
+Thus $\|P H_\infty P-H_\infty\|_{\rm sup}
+\le(1+2^8n_0^8)\eta/8$. In \eqref{eq:upper} the last term now
+has norm at most $2^{33}n_0^{24}\eta$. Together these bounds give
+\[
+ \|H-H_\infty\|_{\rm sup}\le2^{35}n_0^{-16}
+ <(\delta/8)2^{-196608}.
+\]
+Also $50n_0^4\eta<2^{-196609}$, so $T>T_\infty/2$.
+\Lref{lem:heat} now gives \eqref{eq:local} with room to spare.
+The subsequent plane and reflection arguments apply verbatim.
+\end{proof}
+
+\subsection{Selection by finite tests}
+
+The following choices fix one rule, including its speed. In each
+search over decreasing dyadic numbers use $1/2,1/4,\ldots$ in that
+order. The arithmetic uses rational numbers and values of sine and
+cosine on a power-of-two grid. These are real algebraic numbers,
+obtainable by repeated positive half-angle square roots and angle
+addition.
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item Set $a_Y=1$, $A_Y=32/\xi$, $a_X=2A_Y(G_*+1)$ and $A_X=32a_X/\xi$.
+The previous estimates give $\max W_{\rm fin}<G_*+1$.
+Use $\eps_0=\xi/32$. For $0<r,s\le1$ and $0\le e\le\eps_0$,
+the loss of the first factor of $\lambda_X$ in \eqref{eq:lam} is
+at most $8(a_X+e)/A_X\le\xi/2$ by Bernoulli's inequality. The loss
+of its second factor is at most $e/A_X\le\xi/32$. The same estimates
+with $a_X,A_X$ replaced by $a_Y,A_Y$ give the required interval for $Y$.
+\item Enumerate the possible local data $(x_h,x'_h,y_h,y'_h)_h$.
+For each cube it suffices to take one inactive case and all $q^7$
+active angle assignments. Move the central vertex to the anchor by
+reflecting coordinates as needed. Choose the first dyadic $\chi$
+meeting \eqref{eq:smallchi} throughout.
+\item Choose the first dyadic $s$ for which the solves at $\tau=0$
+are nonsingular and give strictly positive cross-group rates and
+exit remainders everywhere, with $r=s^2$ and $S_*U$ invertible. Here $S_*$ sums the rows
+in the three groups $0,X,XY$ separately.
+Use the three-column systems of \Lref{lem:internal} even at zero
+internal rate, fixing $k_{Xh,XY}$ at its interpolation value.
+Then take the first dyadic $\tau<s\rho_{Xh}$ passing the strict
+tests including internal jumps. In \eqref{eq:correct} use the left
+inverse $J=(S_*U)^{-1}S_*$. Choose the first dyadic $\omega$
+satisfying the bound of \Pref{prop:rates}.
+\item Use $1$ plus the maximum exit rate as $\gamma_1$.
+If $s=1/k_0$, the multiplicities per angle in groups $0,X,Y,XY$
+are $k_0^3,k_0,k_0^2,1$. Thus the physical alphabet has size
+$\big[q(k_0^3+k_0^2+k_0+1)\big]^8$. The base attempt rate is
+$8\gamma_1$. Use \eqref{eq:reg} and the uniform whole-site reset
+of Assumption~\ref{as:reset}.
+\end{enumerate}
+
+\begin{corollary}\label{cor:finite}
+The selection terminates in exact arithmetic and describes a finite
+table. It does not give an algorithm to sample the infinite initial law.
+\end{corollary}
+\begin{proof}
+The first tests are finite strict comparisons of positive algebraic
+quantities. Lemmas~\ref{lem:open} and~\ref{lem:internal} give
+eventual success in both small-parameter searches. The finite positive
+minimum in \Pref{prop:rates} ensures eventual success for the speed.
+Every subsequent maximum is over a finite set. Sampling the initial
+law is a separate limit in \S\ref{sec:sampling}.
+\end{proof}
+
+\newpage
+\begin{corollary}[Scale of the explicit choice]\label{cor:scale}
+The alphabet has at least $2^{131096}$ states and
+\[
+ 655599<-\log_2\eps_0<655600,\qquad
+ 0<\omega<\eps_0/q=2^{-16387}\eps_0 .
+\]
+\end{corollary}
+\begin{proof}
+We have $q=2^{16387}$ and $|S|\ge q^8$. Also
+$-\log_2\eps_0=40\log_2 n_0+8+\log_2(G_*+1)$.
+Substitute $n_0=3(2^{16384}+1)$ and use $2^{1584}<3^{1000}<2^{1585}$
+and $\log_2(1+u)\le2u$ for $u\ge0$.
+
+Consider the zero-speed solve at $\tau=0$ with both cubes inactive.
+Write $a=a_X$, $A=A_X$ and $B=A_Y$. Then $x_h=A$, $y_h=B$ and
+\eqref{eq:smallchi} gives $\chi A<1$. \Lref{lem:open} fixes
+$k_{XYh,Y}=\chi A/q$ and $k_{Yh,X}=\chi B/(2q)$.
+At $e=-1$ we have $P_0=P_X=0$. Divide the $XYh$ row of the polynomial
+identity \eqref{eq:row} by $(B-s)/q>0$ to obtain
+\[
+ \chi A(a-1)-(l_{XYh}-1)(A-r)=q\rho_{XYh}(a-1+A-r).
+\]
+Since $\chi A(a-1)<A-r$, we get $l_{XYh}<2$. All $Y$ targets have
+the same nonsingular system, so $K=qk_{Yh,XY}$ is the total rate
+from one $XY$ state to $Y$. The rates and the exit remainder
+to group $0$ are positive by step~3, so $0<K<l_{XYh}<2$.
+
+Put $\sigma=q\rho_{Yh}=s/((1+r)(1+s))$. At $e=-a$ we have
+$P_0=P_Y=0$. Dividing the $Yh$ row by $(A-ra)/q>0$ gives
+\[
+ K(B-sa)=\tfrac12\chi B(a-1)-a\sigma(a-1-B+sa).
+\]
+The left side is $KB-Ksa>-2sa$, so $\sigma(a-1-B)<\chi B/2+2s$.
+Since $r=s^2$ and $s\le1/2$, we have $\sigma>s/2$ and hence
+$s(a-5-B)<\chi B$. Using $a>2B+10$ and $\chi A<1$ gives
+$s<2\chi B/a<2B/(aA)<a/A=\eps_0$.
+
+Thus $q\rho_{XYh}=rs/((1+r)(1+s))<s^3<\eps_0$. Adding internal
+jumps leaves $\rho$ unchanged and gives $k_{\min}\le\tau$.
+Step~3 and \Pref{prop:rates} now give
+$\omega<\tau<s\rho_{Xh}=\rho_{XYh}<\eps_0/q$.
+\end{proof}

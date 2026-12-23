@@ -1,0 +1,202 @@
+\section[The rate table]{One positive table realizes the angular derivative}\label{sec:rates}
+
+There are three steps. We solve for jumps between flag groups at
+zero speed, open the rates that initially vanish, and then add the
+angular derivative by a matrix of rank at most three. Throughout this
+section neighbourhoods have grid angles. Their number is finite even
+though the grid will be very large.
+
+\subsection{The row equations}
+
+We temporarily identify all states in group $0$, retaining their total
+mass $P_0$. A target $(i,h)$ with $i\ne0$ receives rate $k_{ih,j}$
+from \emph{each} state of group $j\ne i$. Write $l_{ih}$ for its
+total exit rate. For now there are no internal jumps. At $\omega=0$
+the equation for that target is
+\begin{equation}\label{eq:row}
+ \sum_{j\ne i}k_{ih,j}P_j-l_{ih}p_{ih}=e(p_{ih}-\rho_{ih}Z).
+\end{equation}
+From each nonzero source the unused part of the exit rate must be
+positive. Send it to group $0$. This enforces column sums zero, and
+the aggregate equation at $0$ then follows by summing the other rows.
+The dependence on the source angle in this last step is allowed.
+
+Choose $0<\chi<1$, the same for every neighbourhood, so small that
+\begin{equation}\label{eq:smallchi}
+ \chi z<a_Y y,\qquad \chi\max_h y_h<y .
+\end{equation}
+The inequalities are strict at zero and the list is finite.
+Set $R_*=(1-\chi)z$ and $V=\chi z/2$.
+
+\begin{lemma}[Limiting rates]\label{lem:limit}
+At $r=s=0$ the following table solves \eqref{eq:row}, with every
+exit remainder to group $0$ strictly positive.
+The first four columns give rates summed over the \emph{target} angles.
+Split each row in the proportions $x_h/(qx)$, $y_h/(qy)$ and
+$x_hy_h/(qz)$, respectively. The final column is a per-state loss.
+\[
+ \begin{array}{c|cccc|c}
+ \text{target}&0&X&Y&XY&l\\ \hline
+ X&x&-&0&0&a_X\\
+ Y&y&V/x&-&(a_X-a_Y)V/z&a_Y+V/y\\
+ XY&0&R_*/x&\chi z/y&-&a_Y+(a_X-a_Y)\chi
+ \end{array}
+\]
+\end{lemma}
+\begin{proof}
+The group masses are $uv,vx,uy,z$. In group $X$ the net incoming
+mass is $xuv-a_X vx=evx$. In group $Y$ it is
+\[
+ yuv+Vv+(a_X-a_Y)V-(a_Y+V/y)uy=euy
+\]
+since $u-v=a_X-a_Y$. In group $XY$ it is
+\[
+ R_* v+\chi zu-(a_Y+(a_X-a_Y)\chi)z=ez
+\]
+by $R_*+\chi z=z$. The target proportions are also the proportions
+of the conditional masses. This gives the individual equations.
+The unused exits from groups $X,Y,XY$ are
+\[
+ a_X-\frac{V+R_*}{x},\qquad a_Y-\frac{\chi z-V}{y},\qquad
+ a_Y+(a_X-a_Y)\left(\chi-\frac Vz\right).
+\]
+The first is positive since $z<a_X x$, the second by \eqref{eq:smallchi}
+and the third since $a_X>a_Y$ and $V/z=\chi/2$.
+\end{proof}
+
+\subsection{Opening the missing transitions}
+
+\begin{lemma}[Strict cross-group rates]\label{lem:open}
+For all sufficiently small $s>0$ and $r=s^2$, the rows
+\eqref{eq:row} have simultaneous solutions with every cross-group
+rate and every remaining exit to $0$ positive. These solutions
+converge to the rates of \Lref{lem:limit} as $s\downarrow0$.
+\end{lemma}
+\begin{proof}
+The degree is at most two. We solve three scalar systems, one for
+each type of target, using the same construction at every angle.
+
+\emph{Target $Xh$.}
+At $e=-a_Y$, the three quantities $P_0,P_X,p_{Xh}$ vanish.
+Both $P_Y(-a_Y)$ and $P_{XY}(-a_Y)$ remain strictly positive for small
+$s$ since their limits are $(a_X-a_Y)y$ and $z$. Choose
+\[
+ k_{Xh,j}=\frac{a_Y\rho_{Xh} Z(-a_Y)}{2P_j(-a_Y)},\qquad j=Y,XY .
+\]
+This evaluation is polynomial interpolation. Each contribution at
+$-a_Y$ supplies half of the required value. Both rates are positive
+and tend to zero. The remaining polynomial is divisible by $v$.
+After division the two columns for $k_{Xh,0}$ and $l_{Xh}$ are
+$u$ and $-(x_h+re)/q$. Their coefficient determinant is
+$(x_h-a_X r)/q$, nonzero near zero. The solution depends continuously
+on $s$ and has the strictly positive limiting values in the table.
+
+\emph{Target $Yh$.}
+Hold $k_{Yh,X}=Vy_h/(qxy)$ fixed. The columns for
+$k_{Yh,0},k_{Yh,XY},l_{Yh}$ at $s=0$ are $uv,z,-uy_h/q$.
+The three degrees $2,0,1$ show independence. All three solutions
+therefore continue from strictly positive values.
+
+\emph{Target $XYh$.}
+Hold $k_{XYh,Y}=\chi x_hy_h/(qy)$ fixed. For
+$k_{XYh,0},k_{XYh,X},l_{XYh}$ the limiting columns are
+$uv,vx,-x_hy_h/q$. They too are independent. The last two
+solutions stay positive. The first tends to zero, so inspect the
+quadratic coefficient of \eqref{eq:row},
+\[
+ k_{XYh,0}+r k_{XYh,X}+s k_{XYh,Y}-l_{XYh}rs/q
+   =(r y_h+s x_h)/q-\rho_{XYh}[e]Z .
+\]
+Here $[e]Z$ denotes the linear coefficient. Since $r=s^2$ and
+$\rho_{XYh}=O(s^3)$ at fixed grid, division by $s$ gives
+\begin{equation}\label{eq:Dlimit}
+ \lim_{s\downarrow0}\frac{k_{XYh,0}}s
+ =\frac{x_h}{q}\left(1-\frac{\chi y_h}{y}\right)>0
+\end{equation}
+by \eqref{eq:smallchi}.
+
+The exit remainders are continuous and strictly positive at zero.
+Finiteness gives one common interval for all rows and neighbourhoods.
+Distribute each arrival in group $0$ uniformly over its angles and
+use the same outgoing rates for each such angle. Both the mass and
+the required right side in group $0$ are uniform, so its aggregate
+equation gives each individual equation.
+\end{proof}
+
+\begin{lemma}[Internal jumps]\label{lem:internal}
+One can choose a rational $s>0$, then a rational $\tau>0$, and
+obtain a matrix $Q_0$ at each neighbourhood satisfying
+$Q_0p=e(p-\rho Z)$ with zero column sums and all off-diagonal
+entries strictly positive.
+\end{lemma}
+\begin{proof}
+Choose $s$ in \Lref{lem:open}, small enough also for the independence
+tests below. For each pair of different angles in the same group,
+assign rate $\tau$ in each direction. Keeping $l_{ih}$ as the
+\emph{total} loss, add $\tau(P_i-p_{ih})$ to the left of
+\eqref{eq:row}. In groups $Y,XY$ keep the previous fixed rates and
+solve with the same columns. In group $X$ hold $k_{Xh,XY}$ fixed
+and solve with $P_0,P_Y,-p_{Xh}$. At $s=0$ these are
+$uv,uy,-vx_h/q$ and $u,v$ are independent since $a_X>a_Y$.
+
+At $\tau=0$ these systems give the preceding solution by uniqueness.
+The remaining exits now subtract the $(q-1)\tau$ spent in the
+source group as well. All required inequalities persist for small
+$\tau$ by continuity over the finite list. Use uniform arrivals in
+$0$ as before. The new symmetric jumps within $0$ preserve its
+uniform allocation. Choose $\tau$ after $s$, for instance also
+requiring $\tau<s\rho_{Xh}$. This permits a scale much smaller
+than the order-$s^2$ rates to $X$.
+\end{proof}
+
+
+\subsection{A common speed}
+
+\begin{proposition}[A positive solution for every reset parameter]\label{prop:rates}
+For the choices above, one can fix $\omega>0$ and a table $Q$ of
+forward matrices such that \eqref{eq:flux} holds identically in $e$.
+Every column sums to zero and every off-diagonal entry is positive.
+The table depends only on the two incident cubes with the central
+state treated as a column index.
+\end{proposition}
+\begin{proof}
+Let $U=[p^{[0]},p^{[1]},p^{[2]}]$ and let $\partial U$ contain
+the corresponding derivatives. Summing the rows over the groups
+$0,X,XY$ gives the three polynomials $P_0,P_X,P_{XY}$. At $s=0$
+their coefficient rows come from $uv,vx,z$ with determinant $-xz$.
+Choose $s$ small enough in \Lref{lem:internal} for this rank also to
+persist. Then $U$ has a left inverse, for instance
+$J=(U^{\tr}U)^{-1}U^{\tr}$.
+
+By \Lref{lem:conditional}, $\one^{\tr}\partial U=0$ coefficient by
+coefficient. Hence the matrix
+\begin{equation}\label{eq:correct}
+ Q=Q_0-\omega(\partial U)J
+\end{equation}
+has zero column sums. Multiplication by $p(e)=U(1,e,e^2)^{\tr}$
+proves \eqref{eq:flux}. Write $k_{\min}>0$ for the smallest off-diagonal
+of $Q_0$ over the finite list and $M_{\partial}$ for the largest absolute
+off-diagonal of $(\partial U)J$ over that list. Take, for example,
+$0<\omega<k_{\min}/(1+M_{\partial})$. This proves strict positivity at one common
+speed chosen after $\tau$.
+\end{proof}
+
+The order $s$, then $\tau$, then $\omega$ matters. In the exact
+plaquette computation of Appendix~\ref{sec:checks}, every one of
+the $1\,113$ neighbourhoods fails positivity at $s=10^{-3}$, even
+before adding angular motion. At $s=10^{-10}$ the choices
+$\tau=10^{-30}$ and $\omega=10^{-31}$ pass there. These numbers
+describe that finite example only.
+
+\begin{corollary}[Uniform replacement by splitting states]\label{cor:copies}
+There is a finite alphabet for a register such that uniform replacement
+projects to \eqref{eq:rho}, and the lifted base dynamics projects to $Q$.
+\end{corollary}
+\begin{proof}
+For each $h$, use positive integral multiplicities proportional to
+$(1,r,s,rs)$ for the four groups. These exist because $s$ and $r$
+are rational. When the base rule jumps, it ignores all copy indices
+and chooses uniformly among the copies of the target. Summing over
+copies gives exactly the projected rate. Counting the copies in a
+uniform replacement gives $\rho$.
+\end{proof}

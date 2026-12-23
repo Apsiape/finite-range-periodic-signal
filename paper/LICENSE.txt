@@ -1,0 +1,12 @@
+A finite-range interacting particle system sustains a periodic signal under uniform resets
+Copyright 2026 Seth Douglas and Nidhal Mghirbi
+
+The article and its LaTeX source are licensed under the Creative Commons
+Attribution 4.0 International license (CC BY 4.0).
+
+https://creativecommons.org/licenses/by/4.0/
+
+The license covers the authors' contributions. Material cited from other
+authors remains subject to its own terms.
+
+The programs in anc/ are licensed under the MIT License (anc/LICENSE-MIT.txt).

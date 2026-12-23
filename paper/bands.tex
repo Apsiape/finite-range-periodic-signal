@@ -1,0 +1,138 @@
+\section[Alternating bands]{Diagonal bands force long alternating intervals}\label{sec:bands}
+
+The voting rule uses only sites of the same or a higher diagonal
+level. A surviving backward path cannot spend too long near its
+starting level because resets kill it. Together with finite speed,
+this puts the influential sites in a moving interval of levels.
+
+\begin{lemma}[Ancestral levels]\label{lem:ancestry}
+For each fixed $\eps>0$ there are $0<c<1<C$ and $a_1,a_2>0$
+such that, except on an event of probability at most $a_1e^{-a_2t}$,
+every surviving ancestor of $(0,t)$ at time zero has level
+$x_1+x_2$ in $[ct,Ct]$.
+\end{lemma}
+\begin{proof}
+Trace potential dependence backward through each vote. A path can
+stay in place or move one step east or north. A reset determines
+the value from the mark and stops further dependence along the path.
+For $j$ spatial steps ignore all votes where the path stays. For
+each direction word the expected number of ordered move times is
+$t^j/j!$. For a fixed choice the path occupies segments of total
+duration $t$. Independent reset marks miss these segments with
+probability $e^{-\eps t}$. Thus the expected number of candidate
+surviving paths with $j$ moves is at most
+\begin{equation}\label{eq:ancestors}
+ e^{-\eps t}(2t)^j/j! .
+\end{equation}
+Its level at time zero is exactly $j$.
+
+Choose $c$ so small that $c\log(2\exp(1)/c)<\eps$, and choose
+$C>2\exp(1)$. For $1\le j\le ct$ the factorial bound gives
+$(2t)^j/j!\le\exp(ct\log(2\exp(1)/c))$ by monotonicity of the
+exponent in $j$ up to $2t$. Include $j=0$ and absorb the linear
+number of terms into the exponential decay. For $j\ge Ct$ use
+$(2\exp(1)/C)^j$ and sum a geometric series. Increasing $a_1$ if
+needed for bounded $t$ proves the assertion.
+\end{proof}
+
+\begin{definition}[Banded preparation]\label{def:bands}
+For $j\ge0$ set $\mathsf H_j=2^{2^j}$ and define
+\begin{equation}\label{eq:bands}
+ \zeta^\star_x=
+ \begin{cases}
+ j\bmod 2,&\mathsf H_j\le x_1+x_2<\mathsf H_{j+1},\\
+ 0,&x_1+x_2<\mathsf H_0 .
+ \end{cases}
+\end{equation}
+This configuration is independent of the reset rate.
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.79cm,y=.79cm]
+\begin{scope}
+\clip (0,0) rectangle (7,5);
+\fill[ink!4] (0,0) rectangle (7,5);
+\fill[sea!23] (0,3)--(3,0)--(6.5,0)--(0,6.5)--cycle;
+\fill[sea!23] (0,10.15)--(10.15,0)--(14,0)--(0,14)--cycle;
+\foreach \a in {1.5,3,6.5,10.15}{\draw[ink,thick] (0,\a)--(\a,0);}
+\foreach \i in {0,...,7}\foreach \j in {0,...,5}{\fill[ink!50] (\i,\j) circle (1pt);}
+\end{scope}
+\draw[flow] (0,0)--(7.55,0) node[right,note] {$x_1$};
+\draw[flow] (0,0)--(0,5.55) node[above,note] {$x_2$};
+\node[note] at (.8,1.45) {$0$};
+\node[note] at (1.65,2.8) {$1$};
+\node[note] at (5.45,3.4) {$0$};
+\node[note] at (6.55,4.6) {$1$};
+\draw[flow,rust,very thick] (0,0)--(1,0)--(1,1)--(2,1)--(2,2)--(3,2);
+\begin{scope}[shift={(10.4,.15)}]
+\fill[sea!13] (0,1) rectangle (5,4.5);
+\draw[flow] (0,0)--(5.7,0) node[right,note] {$t$};
+\draw[flow] (0,0)--(0,5.2) node[above,note] {level};
+\foreach \a/\k in {1/j,4.5/{j+1}}{
+ \draw[ink!60] (0,\a)--(5,\a);
+ \node[note,left] at (0,\a) {$\mathsf H_{\k}$};}
+\draw[sea,thick] (0,0)--(5,2.5) node[right,note] {$ct$};
+\draw[rust,thick] (0,0)--(3.25,4.875) node[right,note] {$Ct$};
+\fill[sea!35] (2,1)--(2,3)--(3,4.5)--(3,1.5)--cycle;
+\draw[densely dashed] (2,0)--(2,3) (3,0)--(3,4.5);
+\draw[ink,very thick] (2,-.22)--(3,-.22);
+\fill[ink] (2,-.22) circle (2pt);
+\draw[ink,thick,fill=white] (3,-.22) circle (2.2pt) (3,4.5) circle (2.2pt);
+\node[note] at (2.5,-.67) {admissible times};
+\end{scope}
+\end{tikzpicture}
+\caption{On the left a backward path moves north and east into a band of ones. On the right the full range of likely ancestral levels fits inside one band between the dashed lines. The drawing compresses distances and shows the full admissible window before taking interior margins. The open endpoint excludes $Ct=\mathsf H_{j+1}$.}
+\label{fig:bands}
+\end{figure}
+
+\begin{lemma}[Fourier average on a long interval]\label{lem:osc}
+Suppose $p$ is measurable, $0\le p(t)\le1$, and on $[a,b]$ with $0<a<b$,
+$|p(t)-v(t)|\le\epsilon_{\rm osc}$ for a monotone function $v$ with values in
+$[0,1]$. For each $\omega>0$,
+\[
+ \left|\frac1b\int_0^b e^{-\ii\omega t}p(t)\,\diff t\right|
+ \le\frac ab+\epsilon_{\rm osc}+\frac{3}{b\omega}.
+\]
+\end{lemma}
+\begin{proof}
+The initial interval contributes at most $a/b$ and replacing $p$ by
+$v$ on the rest costs at most $\epsilon_{\rm osc}$. Integration by parts on $[a,b]$
+using the primitive $e^{-\ii\omega t}/(-\ii\omega)$ costs at most
+$2/\omega$ at the endpoints and $\operatorname{TV}_{[a,b]}(v)/\omega$
+in the integral against $\diff v$. The total variation is at most one.
+\end{proof}
+
+\begin{proof}[Proof of \Tref{thm:B}]
+For fixed $\eps>0$ take the constants of \Lref{lem:ancestry}. For
+all sufficiently large $j$ use the intervals
+\[
+ I_j(\eps)=\left[\frac{2\mathsf H_j}{c},\frac{\mathsf H_{j+1}}{2C}\right].
+\]
+Since $\mathsf H_{j+1}=\mathsf H_j^2$, they are eventually nonempty, have lengths
+tending to infinity and are ordered and disjoint. For each such
+$t$ the entire interval $[ct,Ct]$ lies in $[\mathsf H_j,\mathsf H_{j+1})$.
+Couple the process from \eqref{eq:bands} with that from the constant
+bit $j\bmod 2$ by the same diagrams. If all surviving ancestors lie
+in this band, the two values at $(0,t)$ agree. This includes the
+case of no surviving ancestor. The disagreement probability is at most
+$a_1e^{-2a_2\mathsf H_j/c}$ throughout the interval. Apply
+\Pref{prop:storage} and take $\eps$ small enough that $d_0(\eps)<1/4$.
+The two parities now give disjoint ranges of probabilities for all
+large $j$, proving nonconvergence.
+
+For the Fourier statement take $T_j=\mathsf H_{j+1}/(2C)$. On $I_j(\eps)$
+the probability of a one differs by at most $a_1e^{-2a_2\mathsf H_j/c}$
+from that of the corresponding homogeneous evolution. The latter
+is monotone in time by the last step of \Pref{prop:storage}.
+Apply \Lref{lem:osc} with $a/b=4C/(c\mathsf H_j)$. The resulting bound
+tends to zero for every fixed $\omega>0$ on this same sequence.
+This argument does not require control during the transitions
+between bands.
+\end{proof}
+
+The uniformity over each time interval concerns one-time
+probabilities. Independent resets continue throughout an interval,
+so a statement about a single trajectory staying constant would be
+quite different. A periodic one-site law would take its full range
+on each interval longer than its period, impossible here.

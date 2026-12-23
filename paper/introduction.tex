@@ -1,0 +1,217 @@
+\section[A periodic law]{A periodic law with finite-range rates}\label{sec:intro}
+
+An interacting particle system on $\Z^3$ can sustain an exact periodic
+signal even when each site is repeatedly reset. A single site reveals
+the period in its mean. One fixed update table works for a whole interval
+of reset rates, with the same angular speed throughout.
+
+In a finite box these resets would erase all memory of the initial state.
+On the infinite lattice distant spins can retain a common orientation.
+The problem is to move that orientation by local updates at a constant
+speed for all time. Even a small error in the speed would accumulate.
+
+Jahnel and K\"oppl \cite[\S5.0.3, p.~28]{KJ} ask for time-periodic
+behaviour with explicit finite-range interactions. In the finite-state
+examples they discuss, \textquotedblleft the rates are only semi-explicit
+and certainly not finite range.\textquotedblright\ We give a
+three-dimensional example with range one. Finding a simple example
+remains open. Swart \cite[\S1.8]{Swart} describes candidates suggested by
+simulations, including the mutually metastable Ising model.
+
+We build the table for uniform whole-site resets. Copy multiplicities
+in Corollary~\ref{cor:copies} determine how those resets act on the spins.
+The initial law is prepared for the chosen rate. We prove no result
+about attraction or other perturbations. The explicit choice in
+Appendix~\ref{sec:parameters} uses at least $2^{131096}$ states per site,
+a reset threshold $\eps_0$ of about $2^{-655600}$ and an angular speed
+$0<\omega<2^{-16387}\eps_0$. These are sufficient scales for one construction.
+
+\subsection{Three conclusions}
+
+The first result concerns the full law on the infinite lattice.
+\par\smallskip
+\noindent\emph{Theorem A (informal, \S\ref{sec:results}).}
+A translation-invariant Poisson rule of radius one on the cubic lattice
+has a translation-invariant periodic law for each sufficiently small
+positive rate of independent uniform site resets. A fixed one-site
+observable of modulus at most one has mean $\mathcal M_\eps e^{\ii\omega t}$,
+with $\mathcal M_\eps\ge1/4$ and the same $\omega>0$ throughout.
+
+\smallskip
+For each rate we also obtain a deterministic configuration with a
+nonzero Fourier coefficient at this frequency. The next example
+shows how a signal can fail to converge while lacking such a coefficient.
+\par\smallskip
+\noindent\emph{Theorem B (informal, \S\ref{sec:results}).}
+For a binary rule on the square lattice, one deterministic start works
+for all small positive reset rates. The probability of a one at the
+origin alternates between high and low values on increasingly long intervals.
+
+\smallskip
+The last result bounds the chance that a region runs ahead of external time.
+\par\smallskip
+\noindent\emph{Theorem C (informal, \S\ref{sec:results}).}
+For a bounded finite-range rule and a translation-invariant start, suppose that at arbitrarily large
+comparison times $t$ a set $A_t$ has one-site probability at least
+$3/4$ at $t+\Delta_{\rm t}$, with $\Delta_{\rm t}>0$ fixed. At each such $t$, for
+$R_0\le R\le t$, at least half the sites in the box $B_R$ already show
+states in $A_t$ with probability at least $c\exp(-CR^{d-1})$.
+
+\subsection{Where the range enters}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}P{.29\linewidth}P{.28\linewidth}P{.36\linewidth}@{}}
+\toprule
+Source & Site and dynamics & Conclusion \\
+\midrule
+Maes--Shlosman \cite[Thm.~7]{MS} & Circle, nearest-neighbour diffusion &
+Rotation at sufficiently low temperature in dimension three \\
+\addlinespace
+Jahnel--K\"ulske \cite[Thms.~1.1, 1.3]{JK} & Finite, quasilocal jumps &
+Rotation of discretized states in dimensions at least three \\
+\addlinespace
+Jahnel--K\"oppl \cite[Thm.~1.1]{KJ} & Finite, long-range jumps &
+Periodic orbits in dimensions one and two \\
+\addlinespace
+This paper, \Tref{thm:A} & Finite, radius-one jumps &
+Periodic laws under resets in dimension three \\
+\addlinespace
+This paper, \Tref{thm:B} & Binary, nearest-neighbour votes &
+Planar nonconvergence from bands \\
+\bottomrule
+\end{tabular}
+\caption{Range refers to the dynamics. Jahnel--K\"ulske and Jahnel--K\"oppl also prove uniqueness of the translation-invariant stationary law for their examples. Uniqueness is open in Theorem~A.}
+\label{tab:landscape}
+\end{table}
+
+\paragraph{A moving family of Gibbs states.}
+In the nearest-neighbour driven XY diffusion of Maes and Shlosman
+\cite[\S4, Thm.~7]{MS}, removing the common drift gives the equilibrium
+dynamics. At sufficiently low temperature one may start in a state with a
+preferred direction. Restoring the drift rotates that state. This is the
+closest continuous-spin precedent. Their Conjectures~3--6 concern
+specific driven clock models. Those conjectures remain open here.
+
+Jahnel and K\"ulske \cite[Thms.~1.1 and 1.3(2)]{JK} realize rotation by
+jumps between finitely many angular bins. A conditional average over the
+angles in a bin can depend on arbitrarily distant bin labels. Their rates
+are quasilocal. Jahnel and K\"oppl \cite[\S\S3.2--3.3]{KJ} start from a
+long-range interaction to obtain ordering also in dimensions one and two.
+Both constructions preserve rotation under compatible reversible additions
+to the generator, by \cite[Prop.~1.5(2)]{JK} and \cite[Rem.~3.21]{KJ}. Here we prescribe
+uniform resets and change the prepared law with their rate.
+We replace integration within bins by evaluation on a grid.
+A degree bound makes the grid sums exact. Truncating long-range rates
+would give only an approximation on bounded time intervals.
+
+\paragraph{The role of dimension.}
+The sampled phases of a single layer are Gibbs measures for one
+finite-range, non-null specification. Their uniform phase average is
+stationary (\S\ref{sec:sampling}). In the plane this would force every
+such phase to be stationary by K\"oppl \cite[Thm.~2.2]{K}.
+Under additional hypotheses including translation invariance,
+\cite[Thms.~2.5--2.6]{K} excludes persistent temporal oscillations
+from translation-invariant starts in dimensions one and two and gives
+a point-to-set correlation bound in higher dimensions after subtracting
+the tail conditional mean. The respective decay exponents required of the
+rates and specification are $\alpha\ge2d$ and $\alpha>2d$.
+We return to the distinction between a layer and the full process
+in \S\ref{sec:discussion}.
+
+\paragraph{Computation and physical time.}
+Berman and Simon \cite{BS} study fault-tolerant networks.
+G\'acs \cite[abstract]{Gacs} constructs a one-dimensional asynchronous
+fault-tolerant cellular automaton. Correct simulation can preserve the
+order of logical steps while their times drift relative to physical
+time. It therefore gives no fixed period for a one-site mean.
+\Tref{thm:C} quantifies the cost of a collective advance in physical time.
+
+\paragraph{Nonconvergence from spatial structure.}
+The ordinary Ising example in the introduction of Fontes, Isopi and Newman
+\cite[p.~419]{FIN} uses alternating concentric annuli. Their main paper
+concerns a disordered model. Even spatial homogeneity need not restore
+convergence. K\"oppl and Steenbeck \cite[Thm.~2.1 and Cor.~2.3]{KS}
+obtain both phases as subsequential limits for a dense $G_\delta$ of
+translation-invariant starts at sufficiently low temperature in the
+planar Ising model. Our planar example adapts the annuli idea to an
+oriented rule with an independently variable reset rate. Its timing
+comes from distances in the initial configuration.
+
+
+\subsection{Two exact identities behind the rotation}
+
+A site belongs to two cubes. Each cube contributes a trigonometric
+polynomial of degree at most $m$ in that site's angle. Hence a regular
+grid of more than $2m+1$ points integrates its conditional density even
+after multiplication by the spin. The first task is to retain long-range
+order with this degree constraint. We use the infrared-bound method of
+Fr\"ohlich, Simon and Spencer \cite[\S\S2--3]{FSS} and reflection
+positivity through bonds \cite[\S5.1]{Biskup}. Han's transfer argument
+for the Villain model \cite[Thm.~2.3 and \S5]{Han} uses ratios of
+positive Fourier weights. Our cutoff creates zeros in that spectrum.
+
+We repair the truncated cube weight in all three cuts and use a local
+Schur complement in place of Gaussian domination. Alternating tilings
+make the complementary transfer positive both as an operator and
+pointwise. In \Lref{lem:tensor} the positive square for the whole plane
+cancels the mixed terms exactly. \Lref{lem:local} bounds each surviving
+tile contribution, keeping the variance bound independent of the area.
+
+The second task is to realize differentiation by positive jump rates.
+Attach two bits to the angle, one for each cube. The unnormalized
+conditional mass $p$ is now quadratic in the reset rate. Its leading
+coefficient is proportional to the reset distribution. The reset term
+therefore loses its cubic coefficient. Three linear equations per target
+suffice, with enough freedom to keep every rate positive
+(\Pref{prop:rates}). Figure~\ref{fig:idea} shows how changing only the masses
+can move the mean through a continuum of angles.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \a/\u/\lab in {0/0/{0},4.95/34/{\phi},9.9/68/{2\phi}}{
+\begin{scope}[shift={(\a,0)}]
+\draw[ink!40] (0,0) circle (1.03);
+\foreach \b in {0,30,...,330}{
+ \pgfmathsetmacro{\dotrad}{1.8+1.3*cos(\b-\u)}
+ \fill[sea] (\b:1.03) circle (\dotrad pt);
+}
+\draw[flow,rust,very thick] (0,0)--(\u:.83);
+\node[note] at (0,-1.5) {$\lab$};
+\end{scope}}
+\draw[flow] (1.55,0)--(3.4,0);
+\draw[flow] (6.5,0)--(8.35,0);
+\end{tikzpicture}
+\caption{The angular grid stays fixed. Dot areas schematically indicate masses, and the arrow shows the mean. The phase can advance by any real angle even though an individual spin can occupy only a grid point.}
+\label{fig:idea}
+\end{figure}
+
+\paragraph{Organization.}
+After the setting and the statements, Part~\ref{part:order} proves order
+for a polynomial interaction. Part~\ref{part:rotation} builds the rates,
+samples the rotating laws and restores translation invariance.
+Section~\ref{sec:precision} improves the accuracy for a new table.
+Part~\ref{part:limits} bounds simultaneous errors and the spatial
+concentration of a response, then proves the planar comparison.
+The appendices give the finite parameter choices and checks.
+All theorems have analytic proofs. None has been formalized in Lean.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=.88cm]
+\node[card] (t) at (0,0) {Cube transfers\\\S\S\ref{sec:cubes}--\ref{sec:planes}};
+\node[card] (o) at (4.55,0) {Spatial order\\\S\ref{sec:infrared}};
+\node[card] (r) at (0,-1.75) {Flags and rates\\\S\S\ref{sec:flags}--\ref{sec:rates}};
+\node[card] (s) at (4.55,-1.75) {Sampling and evolution\\\S\ref{sec:sampling}};
+\node[card,draw=sea] (a) at (9.4,-1.75) {Theorem A\\\S\ref{sec:lattice}};
+\node[card] (p) at (9.4,-3.55) {Accuracy\\\S\ref{sec:precision}};
+\node[card,draw=sea] (c) at (4.55,-3.55) {Theorem C\\\S\ref{sec:errors}};
+\node[card] (w) at (7,-5.33) {Semicircle bound\\Corollary~\ref{cor:wall}};
+\node[card] (b) at (0,-3.55) {Planar voting\\\S\ref{sec:planar}};
+\node[card,draw=sea] (bb) at (0,-5.33) {Theorem B\\\S\ref{sec:bands}};
+\foreach \x/\y in {t/o,o/s,r/s,s/a,a/p,c/w,p/w,b/bb}{\draw[flow] (\x)--(\y);}
+\end{tikzpicture}
+\caption{The proof of A ends in \S\ref{sec:lattice}. Its accuracy refinement and C give a bound for simultaneous errors in a register. The response estimate in \S\ref{sec:response} is independent of these arguments.}
+\label{fig:route}
+\end{figure}

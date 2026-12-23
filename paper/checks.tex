@@ -1,0 +1,49 @@
+\section[Finite checks]{Reproducible finite checks}\label{sec:checks}
+
+The ancillary \texttt{README.md} gives commands and outputs. Run
+\texttt{python -I -B} with each file and its arguments.
+The diagnostic \texttt{env\_check.py} reported Python 3.13.12,
+NumPy 2.4.3 and SciPy 1.17.1. Only the numerical tests need NumPy.
+
+\paragraph{Exact flux and transfer tests.}
+In the two-spin chain of the ancillary
+\texttt{README.md}, the rate to $h$ is
+$(4v(h)-v'(h))/\sum_{u\in\mathcal G_q}v(u)$, where $v$ is the
+product of the adjacent weights. Direct fluxes in \texttt{flux.py} and Laurent expansion in
+\texttt{modes.py} agree. All 256 components pass at $q=4$.
+At $q=2$, 40 of 64 fail, with maximum defect $3/16$.
+Adding unit resets to the unchanged law gives 240 and 60 failures.
+For each component \texttt{transfer\_test.py} verifies 625 kernel
+identities and finds 16 strict diagonal losses under compression.
+It also checks 1,530 reflections.
+
+\paragraph{Exact rates.}
+In \texttt{rate\_test.py}, \texttt{coeff} and \texttt{values} share
+the construction but differ in coefficient extraction and solver.
+The rational dumps match byte for byte at both scales. All 6,000
+off-diagonals are positive at $s=10^{-12}$, with minimum $10^{-30}$.
+At $s=10^{-8}$, 16 fail positivity. On 1,113 plaquette neighbourhoods
+\texttt{rates\_independent.py} checks \eqref{eq:flux} coefficient by
+coefficient. At $s=10^{-10},10^{-6}$ with $\chi=1/8192$ the minimum
+rate off the diagonal is about $9.66\cdot10^{-31}$ at speed $10^{-31}$.
+All 1,113 fail positivity before rotation at $s=10^{-3}$.
+
+\paragraph{Finite rule.}
+The program \texttt{rule.py} gives Appendix~\ref{sec:parameters} as
+local functions and searches over an ordered field with exact square
+roots. The basis change from coefficients to values at $0,1,2$ cancels
+in $(\partial U)(S_*U)^{-1}S_*$. On rational quarter turns the program
+checks the votes, bands, cube incidences, cutoff and derivatives.
+It verifies the cubic identity at four other points and the lifted
+totals on 25 reduced tables. It rejects all 25 altered tables despite zero column sums. A size guard prevents expanding the full table.
+
+\paragraph{Numerical checks.}
+In \texttt{local\_schur\_check.py} the sampled square weight changes sign
+at $m=3$, so the ratios are undefined. At $(m,\eta)=(6,10^{-8})$
+both ratios are $1.9668$, near the sharp $\sinh(1/0.7)=1.96654\ldots$
+of \Lref{lem:heat}. For two tiles \texttt{plane\_identity\_check.py}
+checks \eqref{eq:tensor} to relative error below $10^{-13}$ and verifies
+both trace chains. For $16^4$ chain assignments and 35 neighbourhoods,
+\texttt{forward\_equation\_check.py} gives relative discrepancies below
+$5\cdot10^{-11}$ at rates $0,0.37,1.3$. Dropping rotation gives $1.00$.
+Mismatching law and reset rate gives $1.73$ in both orders. These finite tests cannot establish infinite-volume order.

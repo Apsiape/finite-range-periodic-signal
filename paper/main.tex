@@ -1,0 +1,117 @@
+\pdfoutput=1
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{booktabs,array,enumitem,microtype,xcolor}
+\usepackage{multicol}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={A finite-range interacting particle system sustains a periodic signal under uniform resets},
+ pdfauthor={Seth Douglas and Nidhal Mghirbi}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+\setlist{nosep}
+\raggedbottom
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{assumption}{Assumption}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+
+\newcommand{\diff}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Tref}[1]{Theorem~\ref{#1}}
+\newcommand{\Lref}[1]{Lemma~\ref{#1}}
+\newcommand{\Pref}[1]{Proposition~\ref{#1}}
+\newcommand{\Sref}[1]{Section~\ref{#1}}
+\newcommand{\Fref}[1]{Figure~\ref{#1}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\definecolor{sea}{HTML}{006966}
+\definecolor{rust}{HTML}{A44922}
+\definecolor{ink}{HTML}{1A3654}
+\tikzset{vertex/.style={circle,minimum size=8.5mm,inner sep=1pt,draw=ink,fill=ink!5,font=\small},
+ pair/.style={draw=sea,very thick}, flow/.style={draw=ink,thick,-{Stealth[length=2mm]}},
+ card/.style={rectangle,rounded corners=2pt,draw=ink!60,fill=ink!4,minimum height=9mm,
+ align=center,inner xsep=7pt,inner ysep=5pt,font=\small},
+ note/.style={font=\small,text=ink}, accent/.style={draw=rust,thick}}
+\title{A finite-range interacting particle system\\sustains a periodic signal under uniform resets\\[.3em]
+\small A finite alphabet and autonomous Poisson updates in three dimensions}
+\author{\begin{tabular}{@{}c@{\qquad}c@{}}Seth Douglas & Nidhal Mghirbi\\[-1pt]\small\href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252} & \small\href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118}\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
+\date{23 December 2026}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0pt}{1.55em}}
+\renewcommand*\l@part[2]{\par\smallskip\noindent\textbf{#1}\hfill #2\par\nobreak}
+\renewcommand{\tableofcontents}{%
+ \section*{\contentsname}
+ \setlength{\columnsep}{1.8em}\setlength{\multicolsep}{2pt}%
+ \begin{multicols}{2}\@starttoc{toc}\end{multicols}}
+\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+Can an interacting particle system with finitely many states per site sustain a periodic signal when nearby sites update asynchronously and each site resets independently? We construct such a system on the three-dimensional cubic lattice. A fixed rule of radius one gives a translation-invariant periodic orbit for every sufficiently small positive reset rate. A separate Poisson process at each site replaces its whole state uniformly at random. The mean of a fixed one-site observable of modulus at most one traces a circle of radius at least one quarter. The angular speed is common to all these rates. The prepared law and the signal amplitude may depend on the rate. We build the table for the uniform reset law and prove no result about other perturbations or attraction. This gives, in three dimensions, a finite-range example for the existence question of Jahnel and K\"oppl \cite[\S5.0.3]{KJ}. Exact angular quadrature requires a very large alphabet in our construction. For a separate planar rule, one deterministic start works for every sufficiently small positive reset rate. The probability of a one at the origin alternates between high and low values on increasingly long intervals.
+\end{abstract}
+\begin{center}\small
+The language models Claude Opus 5.5 and GPT-6.3 Astra assisted with this work. The authors take responsibility for every claim (see How this work was done).\\[3pt]
+Archive and programs: \href{https://doi.org/10.5281/zenodo.25581656}{doi:10.5281/zenodo.25581656}. This paper was first deposited there on \mbox{23~December~2026}.
+\end{center}
+\noindent{\small\textit{Keywords}\quad Interacting particle systems, periodic laws, synchronization, long-range order\par
+\noindent\textit{2020 MSC}\quad 60K35, 82C22, 82B20, 37A25\par}
+\par\medskip
+{\small\tableofcontents}
+\clearpage
+\input{introduction}
+\newpage
+\input{setting}
+\clearpage
+\input{results}
+\clearpage
+\part[Spatial order]{Order with finitely many angular modes}\label{part:order}
+\input{cubes}
+\input{transfer}
+\input{planes}
+\input{infrared}
+\clearpage
+\part[Periodic laws]{Finite-state rotation under resets}\label{part:rotation}
+\input{flags}
+\input{rates}
+\input{sampling}
+\addtocontents{toc}{\protect\columnbreak}
+\input{lattice}
+\newpage
+\input{precision}
+\clearpage
+\part[Timing and planar voting]{Timing constraints and planar voting}\label{part:limits}
+\input{errors}
+\input{response}
+\clearpage
+\input{planar}
+\input{bands}
+\input{discussion}
+\clearpage
+\appendix
+\input{parameters}
+\input{checks}
+\input{references}
+\end{document}

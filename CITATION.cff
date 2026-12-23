@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: |-
+  Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT.
+title: "A finite-range interacting particle system sustains a periodic signal under uniform resets"
+version: 1.0.0
+doi: "10.5281/zenodo.25581656"
+date-released: '2026-12-23'
+license: CC-BY-4.0
+authors:
+  - family-names: Douglas
+    given-names: Seth
+    orcid: https://orcid.org/0009-0007-4708-3252
+  - family-names: Mghirbi
+    given-names: Nidhal
+    orcid: https://orcid.org/0009-0005-6534-1118
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25581657"
+    description: Version 1.0.0
+keywords: ["interacting particle systems", "periodic laws", "synchronization", "long-range order", "time-periodic behaviour", "reflection positivity"]
+abstract: "Can an interacting particle system with finitely many states per site sustain a periodic signal when nearby sites update asynchronously and each site resets independently? We construct such a system on the three-dimensional cubic lattice. A fixed rule of radius one gives a translation-invariant periodic orbit for every sufficiently small positive reset rate. A separate Poisson process at each site replaces its whole state uniformly at random. The mean of a fixed one-site observable of modulus at most one traces a circle of radius at least one quarter. The angular speed is common to all these rates. The prepared law and the signal amplitude may depend on the rate. We build the table for the uniform reset law and prove no result about other perturbations or attraction. This gives, in three dimensions, a finite-range example for the existence question of Jahnel and Köppl (arXiv:2402.12300, §5.0.3). Exact angular quadrature requires a very large alphabet in our construction. For a separate planar rule, one deterministic start works for every sufficiently small positive reset rate. The probability of a one at the origin alternates between high and low values on increasingly long intervals."

@@ -1,0 +1,117 @@
+\section[The plane variance bound]{The plane variance bound is independent of area}\label{sec:planes}
+
+Fix an axis and use $j$ for the fine plane coordinate in this section.
+Write $u_{j,v}=u(\theta_{j,v})$ with transverse site
+$v\in(\Z/2n\Z)^2$. The target is
+\begin{equation}\label{eq:plane}
+ \E_n\left|\sum_v c_v(u_{j,v}-u_{j+1,v})\right|^2
+ \le \delta\sum_v |c_v|^2 .
+\end{equation}
+Controlling each pair of summands separately would generally cost a
+factor growing with the plane. We use the entire squared difference
+as one insertion in a trace.
+
+\subsection{Closing the torus}
+
+The Hilbert space of a plane is a tensor product of $4n^2$ one-circle
+spaces. Write $\Pi$ for projection to degree at most $m$ in each
+coordinate. By \Lref{lem:geometry} the transfer between planes $j,j+1$
+is a tensor product $T_{\rm pl}=\bigotimes_i T_i$ over $n^2$ disjoint
+faces, with the two sides of each face ordered by transverse position.
+Each $T_i$ is a copy of the appropriate $T_\lambda$.
+The next transfer uses the shifted partition. Both act on exactly
+the same range of $\Pi$ since the projection itself is a product over
+sites.
+
+\begin{lemma}[Complementary transfer]\label{lem:complement}
+Let $\mathcal R$ be the composition of the other $2n-1$ transfers
+around the torus from plane $j+1$ back to $j$. Then
+$\mathcal R=\Pi\mathcal R\Pi\succeq0$, and its kernel is pointwise
+positive. The normalizing integral is
+$\mathcal Z_n=\Tr(T_{\rm pl}\mathcal R)$. For any bounded kernel $V$
+inserted in place of the selected transfer,
+\[
+ \Tr(V\mathcal R)=\Tr((\Pi V\Pi)\mathcal R).
+\]
+\end{lemma}
+\begin{proof}
+The two alternating plane operators are self-adjoint by face
+interchange symmetry. Both are positive semidefinite by
+\Lref{lem:positive} and the product representation. The remaining
+odd word reads the same in either order. Writing the first $n-1$
+factors as $Y$ and the middle one as $T_{\rm mid}$ gives
+$\mathcal R=Y T_{\rm mid}Y^*$, positive semidefinite without
+commutation. Its kernel is an integral of a product of strictly
+positive functions. Integrating over consecutive planes and
+identifying the end planes gives the trace formula. The two end
+factors of $\mathcal R$ project on their outer legs, giving the
+last equality by cyclicity with a finite-rank factor.
+\end{proof}
+
+\subsection{Cancellation across distinct tiles}
+
+For real coefficients define $F_{\rm pl}=\sum_v c_v u(\theta_v)$.
+Let $B_{\rm pl},C_{\rm pl}$ be the compressed differences of
+Definition~\ref{def:insert} with $P$ replaced by $\Pi$, using
+$F_{\rm pl}$. On tile $i$ let $c^{(i)}$ be the four coefficients
+there and $B_i,C_i$ the local insertions. Write $[A]_i$ for the
+tensor product with $T_i$ replaced by $A$, and $[A,B]_{i,k}$ for
+two replacements. These notations include all untouched factors.
+
+\begin{lemma}[Tensor identity]\label{lem:tensor}
+On the range of $\Pi$,
+\begin{equation}\label{eq:tensor}
+ B_{\rm pl}+C_{\rm pl}T_{\rm pl}^{-1}C_{\rm pl}^*
+   =\sum_i [B_i+C_iT_i^{-1}C_i^*]_i.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expansion of the difference and its square before compression gives
+\begin{align*}
+ C_{\rm pl}&=\sum_i[C_i]_i,\\
+ B_{\rm pl}&=\sum_i[B_i]_i+2\sum_{i<k}[C_i,C_k]_{i,k}.
+\end{align*}
+Projection respects the tensor products. In the product with
+$T_{\rm pl}^{-1}=\bigotimes_i T_i^{-1}$ the two terms for $i\ne k$
+are $[C_i,C_k^*]_{i,k}$ and $[C_i^*,C_k]_{i,k}$. Each equals
+$-[C_i,C_k]_{i,k}$ by skew-adjointness. The terms for $i=k$ give
+the remaining single-tile contributions.
+\end{proof}
+
+\begin{proposition}[Plane estimate]\label{prop:plane}
+For the weight of \Lref{lem:local} and every dilution in
+\eqref{eq:dilute}, inequality \eqref{eq:plane} holds for all complex
+coefficients, all three axes and either component.
+\end{proposition}
+\begin{proof}
+First take real coefficients. By \Lref{lem:complement} the unnormalized
+second moment is a compressed trace,
+\[
+ \mathcal Z_n\,\E_n|\Delta F_{\rm pl}|^2=\Tr(B_{\rm pl}\mathcal R).
+\]
+The square added on the left in \eqref{eq:tensor} is positive
+semidefinite. By \Lref{lem:local}, tensoring inequalities with the
+other positive factors gives
+\[
+ B_{\rm pl}\preceq H_{\rm pl}:=\sum_i[H_i]_i .
+\]
+Tracing against $\mathcal R\succeq0$ preserves this inequality, as
+seen by sandwiching the difference by $\mathcal R^{1/2}$.
+
+For the remaining trace use kernel values. All untouched factors
+are positive and therefore
+\[
+ |H_{\rm pl}(l,r)|
+ \le \delta\sum_i\|c^{(i)}\|_2^2\,T_{\rm pl}(l,r).
+\]
+Multiply by the nonnegative kernel $\mathcal R(r,l)$ and integrate.
+This bounds the trace by $\delta\sum_v c_v^2\,\mathcal Z_n$.
+Division proves \eqref{eq:plane}. For complex coefficients the squared
+modulus is the sum of the two real squares, so the constant is unchanged.
+\end{proof}
+
+The two positivity arguments occur at different steps. In the first,
+a negative eigenvalue of the complementary transfer would invalidate
+the trace comparison. In the second, a negative value of its kernel
+would prevent the pointwise estimate from being integrated. Alternation
+of the two tilings provides both properties simultaneously.

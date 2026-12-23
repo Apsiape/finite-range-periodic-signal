@@ -1,0 +1,245 @@
+\section[The local transfer estimate]{A local estimate survives Fourier truncation}\label{sec:transfer}
+
+We first complete a square before imposing any cutoff. The one-coordinate
+formula gives a small pointwise bound at low temperature. A correction
+of finite rank will pay for the change in the first difference when we
+truncate. The result, \Lref{lem:local}, is the only local bound needed
+on each tile of a plane.
+
+\subsection{The two insertions}
+
+\begin{definition}[Compressed differences]\label{def:insert}
+Let $\HH_m$ be the span of $e^{\ii k\cdot l}$, $k\in[-m,m]^4\cap\Z^4$,
+in $L^2(\T^4)$, and let $P=P_m$ be its orthogonal projection. For
+$u=\cos$ or $\sin$ and $c\in\R^4$ put
+\[
+ F(l)=\sum_{j=1}^4 c_j u(l_j),\qquad \Delta F=F(l)-F(r).
+\]
+For $T=PTP$ define operators on $\HH_m$ by
+\begin{equation}\label{eq:CB}
+ C=P[(\Delta F)T]P,\qquad B=P[(\Delta F)^2T]P.
+\end{equation}
+Brackets denote a kernel. Multiplication by $F$ will also be denoted
+by $F$ in operator products.
+\end{definition}
+
+For a real symmetric kernel, $C^*=-C$ and $B^*=B$. The second
+difference is $P(F^2T-2FTF+TF^2)P$. In particular the first term
+contains $PF^2P$. Squaring $PFP$ instead would discard paths through
+a mode just outside the retained space.
+
+\subsection{The infinite spectrum}
+
+For $\beta>0$ define
+\begin{equation}\label{eq:heat}
+ b_j=e^{-j^2/(2\beta)},\qquad
+ k(t)=\sum_{j\in\Z}b_j e^{\ii jt}
+ =\sqrt{2\pi\beta}\sum_{p\in\Z} e^{-\beta(t-2\pi p)^2/2}.
+\end{equation}
+The last equality follows by computing the Fourier coefficients of
+the periodized Gaussian. In particular $k$ is smooth and strictly
+positive. Let $T_\infty$ be the product of $k$ of the angle
+differences on the twelve edges. By \Lref{lem:geometry} its use on
+both families gives the ordinary Villain weight on every lattice edge
+exactly once.
+
+In one cut let $\mathcal D$ multiply by the product on the four edges
+inside a face. Let $\mathcal K$ be convolution in four variables with
+kernel $\prod_j k(l_j-r_j)$. Then
+\[
+ T_\infty=\mathcal D\mathcal K\mathcal D,\qquad
+ \mathcal K e^{\ii v\cdot l}=\left(\prod_j b_{v_j}\right)e^{\ii v\cdot l}.
+\]
+Let $C_\infty,B_\infty$ be the differences of \eqref{eq:CB} for this
+kernel without projection. In the next two lemmas we use $K_*= \mathcal K$
+for the convolution operator.
+
+Han \cite[\S5, (5.8)--(5.9)]{Han} uses Fourier weight ratios and
+drops a term of definite sign in the Villain transfer calculation.
+We first form the square with the full spectrum. Compressing the
+resulting block will let us correct all face cuts with one polynomial.
+
+\begin{lemma}[The positive square]\label{lem:gram}
+The kernel
+\[
+ H_\infty=\mathcal D
+ (K_* F K_*^{-1} F K_*- F K_* F)\mathcal D
+\]
+is well defined by extension from Fourier polynomials in the middle
+factor. It satisfies
+\begin{equation}\label{eq:gram}
+ \begin{pmatrix}T_\infty&C_\infty^*\\ C_\infty&H_\infty-B_\infty\end{pmatrix}
+ \succeq 0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First leave out $\mathcal D$ and write $C_*=FK_*-K_*F$. On
+Fourier polynomials, direct multiplication gives
+\begin{align*}
+ C_*K_*^{-1}C_*^*
+ &=FK_*F-F^2K_*-K_*F^2+K_*FK_*^{-1}FK_*\\
+ &=(K_*FK_*^{-1}FK_*-FK_*F)
+       -(F^2K_*-2FK_*F+K_*F^2).
+\end{align*}
+Thus the block is the product of the column
+$(K_*^{1/2}, C_*K_*^{-1/2})^{\tr}$ with its adjoint. The inverse in
+this notation is initially only a Fourier multiplier on finite sums.
+To see boundedness of the column, write $b(v)=\prod_j b_{v_j}$.
+Each shift by $\pm e_j$ in the lower entry has multiplier proportional to
+\[
+ \frac{b(v)-b(v\pm e_j)}{\sqrt{b(v)}} .
+\]
+Its modulus is at most
+$\sqrt{b(v)}(1+\exp((2|v_j|-1)/(2\beta)))$, bounded since
+$\sqrt{b(v)}\exp(|v_j|/\beta)$ has Gaussian decay. There are finitely many shifts. The identity therefore extends
+by density, with the middle factor defining a bounded operator as
+well. Conjugating both rows and columns by $\mathcal D$, which commutes
+with $F$, gives \eqref{eq:gram}.
+\end{proof}
+
+\begin{lemma}[One-coordinate formula]\label{lem:heat}
+With $\varsigma=1$ for cosine and $-1$ for sine, the quotient is
+\begin{equation}\label{eq:sharp}
+ \frac{H_\infty(l,r)}{T_\infty(l,r)}
+ =\sum_{j=1}^4\frac{c_j^2}{2}
+ \left[(e^{1/\beta}-1)\cos(l_j-r_j)
+ +\varsigma(e^{-1/\beta}-1)\cos(l_j+r_j)\right].
+\end{equation}
+Its absolute value is at most $\sinh(1/\beta)\|c\|_2^2$, with sharp
+constant.
+\end{lemma}
+\begin{proof}
+Consider first terms with two different indices. Write $K_j$ for the
+one-coordinate convolution and $F_j$ for multiplication by $c_j u$.
+In $K_* F K_*^{-1} F K_*$ the two orders at $j,k$ yield, with
+unchanged factors suppressed,
+\[
+ (K_jF_j)\otimes(F_kK_k)+(F_jK_j)\otimes(K_kF_k).
+\]
+The same two terms occur in $FK_*F$. Thus only equal indices remain.
+
+On one coordinate both multiplications shift frequency by one in
+either direction. For two shifts in the same direction the relative
+factor at input $v$ is
+$b_{v+2}b_v/b_{v+1}^2=e^{-1/\beta}$, or its reflected version.
+For opposite shifts use $b_v^2/b_{v+1}=e^{1/\beta}b_{v-1}$ and
+$b_v^2/b_{v-1}=e^{1/\beta}b_{v+1}$. The two orders have the same
+coefficient. For cosine the contribution before the other three
+convolution factors is therefore
+\[
+ \frac{c_j^2}{2}k(l_j-r_j)
+ \left[(e^{1/\beta}-1)\cos(l_j-r_j)
+             +(e^{-1/\beta}-1)\cos(l_j+r_j)\right].
+\]
+For sine the two equal-direction products change sign. Restoring
+all factors proves \eqref{eq:sharp}. Half the sum of the absolute
+coefficients in brackets is $\sinh(1/\beta)$. One can make both
+terms positive and maximal by taking $l_j=r_j=\pi/2$ for cosine
+and $l_j=r_j=0$ for sine.
+\end{proof}
+
+\subsection{A correction that works in all three cuts}
+
+Choose $\beta$ so that $\sinh(1/\beta)<\delta/8$.
+For each axis $i$ let $J_i$ be the product over its four parallel
+edges of $d_m(t)=\sum_{|v|\le m}e^{\ii vt}$ at the angle difference.
+Consider the polynomial
+\begin{equation}\label{eq:W}
+ W=P T_\infty P+\eta\sum_{i=1}^3 J_i,\qquad \eta=(1+m)^{-40}.
+\end{equation}
+Projection here simply retains frequencies in $[-m,m]$ on each of
+the eight variables. It therefore gives the same function in every cut.
+
+\begin{lemma}[Strict positivity in every cut]\label{lem:positive}
+For all sufficiently large $m$, $W$ is a weight as in
+Definition~\ref{def:cubes}. In every cut on $\HH_m$,
+\[
+ W\succeq P T_\infty P+\eta I .
+\]
+Consequently $T_\lambda$ is pointwise positive and strictly positive
+definite on $\HH_m$ whenever $0<\lambda\le1$.
+\end{lemma}
+\begin{proof}
+In cut $i$, $J_i$ is the identity on $\HH_m$. In either other cut
+its edges consist of two inside each face. Its kernel has the form
+$v(l)v(r)$ with the same real $v$ on both sides, a positive semidefinite
+outer product. The compressed heat kernel product is positive
+semidefinite by its factorization. All symmetries are preserved by
+the projection and the sum over axes.
+
+Smoothness implies absolute Fourier convergence, and
+$\|\eta\sum_i J_i\|_{\rm sup}\le3\eta(2m+1)^4$. Thus $W$ converges
+uniformly to $T_\infty$ at fixed $\beta$, whose minimum is strictly
+positive. Finally the constant kernel is rank-one positive semidefinite
+and $1-\lambda\ge0$. The mixture dominates $\lambda\eta I$ on
+$\HH_m$ and is a convex combination of positive functions.
+\end{proof}
+
+
+\begin{lemma}[Local transfer estimate]\label{lem:local}
+For $m$ sufficiently large there is a $\xi\in(0,1)$ such that, for
+each cut, $u,c$ in Definition~\ref{def:insert} and
+$1-\xi\le\lambda\le1$, the kernel $T=T_\lambda$ admits a self-adjoint
+$H=PHP$ with
+\begin{equation}\label{eq:local}
+ B+CT^{-1}C^*\preceq H,\qquad
+ |H(l,r)|\le\delta\|c\|_2^2 T(l,r).
+\end{equation}
+All inverses in this assertion are on $\HH_m$.
+\end{lemma}
+\begin{proof}
+First take $\lambda=1$ and $\|c\|_2=1$. Set
+$\widehat C=PC_\infty P$ and $E=C-\widehat C$. Compress
+\eqref{eq:gram} on both blocks, then add the positive block
+\[
+ \begin{pmatrix}\eta I&E^*\\E&\eta^{-1}EE^*\end{pmatrix}
+ =
+ \begin{pmatrix}\sqrt\eta I\\ E/\sqrt\eta\end{pmatrix}
+ \begin{pmatrix}\sqrt\eta I&E^*/\sqrt\eta\end{pmatrix}.
+\]
+By \Lref{lem:positive} we may increase the top left block to $T$.
+The lower right block is $H-B$ for
+\begin{equation}\label{eq:upper}
+ H=PH_\infty P+(B-PB_\infty P)+\eta^{-1}EE^* .
+\end{equation}
+The Schur complement at $T$ is positive semidefinite. This is the
+first assertion of \eqref{eq:local}.
+
+For the pointwise estimate, the Fourier tail of each smooth kernel
+in \eqref{eq:gram} is bounded in supremum norm by
+$C_{\beta,N}(1+m)^{-N}$ for any $N$. Indeed repeated integration by
+parts in a coordinate of largest frequency gives decay of any order,
+and summation in eight dimensions costs at most eight powers.
+The constants are uniform in unit $c$ since only a fixed finite
+list of linear and quadratic coefficient kernels occurs. The norm
+of projection in the kernel supremum norm is at most $(2m+1)^8$ by
+counting retained coefficients. Since $|\Delta F|\le4$, we obtain
+\[
+ \|E\|_{\rm sup}+\|B-PB_\infty P\|_{\rm sup}
+ \le C_\beta(1+m)^{12}\eta+C_{\beta,N}(1+m)^{-N}.
+\]
+Here we used a tail estimate with eight extra powers before projecting.
+Normalized integration gives
+$\|EE^*\|_{\rm sup}\le\|E\|_{\rm sup}^2$. Taking $N\ge40$, the final
+term of \eqref{eq:upper} is $O_\beta((1+m)^{-16})$, uniformly over
+the same data. In particular $H-H_\infty$ tends uniformly to zero.
+The minimum of $T_\infty$ and \Lref{lem:heat} give the pointwise
+claim with $\delta/2$ in place of $\delta$ once $m$ is large.
+
+Now fix this $m$. Write $A_\lambda=B_\lambda+
+C_\lambda T_\lambda^{-1}C_\lambda^*$, with subscripts indicating
+the kernel used in the differences. Use $H+A_\lambda-A_1$ for the
+new upper kernel. Inversion is continuous near $1$ by
+\Lref{lem:positive}. In finite dimension continuity of the coefficients
+gives uniform continuity of the kernel values on the compact set of
+angles, unit $c$, three cuts and two choices of $u$. The slack allows
+one $\xi>0$ for all of them. Scaling the upper kernel quadratically
+gives general $c$, including zero. For a finite-sum choice of the
+weight, \Pref{prop:witness} gives an explicit $\xi$ by controlling all
+these mixtures directly.
+\end{proof}
+
+The limit in this proof concerns a single cube. A very small minimum
+of $T_\infty$ makes this a costly way of choosing the cutoff.
+Appendix~\ref{sec:parameters} gives a variant with finite sums in
+every coefficient, preserving the same estimate.

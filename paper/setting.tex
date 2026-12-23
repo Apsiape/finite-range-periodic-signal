@@ -1,0 +1,199 @@
+\section[Dynamics and observations]{Local dynamics, resets and observations}\label{sec:setting}
+
+\subsection{The state space and the generator}
+
+Let $d\ge1$ and let $S$ be a nonempty finite set with the discrete topology.
+The configuration space $\Omega=S^{\Z^d}$ has the product topology and
+its Borel $\sigma$-field. It is compact and metrizable. For $x\in\Z^d$,
+write $\|x\|_\infty=\max_i|x_i|$ and $B_R=\{x:\|x\|_\infty\le R\}$.
+For a function $g$ on $\Omega$ we use the supremum norm. A local function
+depends on a finite set $F$ of coordinates. The indicator functions of
+complete assignments on finite sets are called cylinder indicators.
+
+\begin{definition}[Single-site rule]\label{def:rule}
+A rule of radius $D$ has a finite attempt rate $\gamma>0$ and a
+probability vector $K(\upsilon,\cdot)$ on $S$ for each pattern
+$\upsilon\in S^{B_D}$. Write $\zeta^{x,a}$ for replacement of $\zeta_x$ by
+$a$, and $\zeta[x]=(\zeta_{x+y})_{y\in B_D}$. The base generator is
+\[
+ Lg(\zeta)=\sum_{x\in\Z^d}\gamma\sum_{a\in S}
+ K(\zeta[x],a)\big[g(\zeta^{x,a})-g(\zeta)\big].
+\]
+A replacement by the current state is allowed. A table of jump rates
+gives this form by taking $\gamma$ above the largest total exit rate
+and assigning the unused probability to staying put.
+\end{definition}
+
+\begin{assumption}[Locality and time homogeneity]\label{as:base}
+The rule has the form of Definition~\ref{def:rule} with finite $D$,
+the same $\gamma$ and $K$ at all sites and times, independent Poisson
+attempts at the sites, and fresh independent random choices at each attempt.
+\end{assumption}
+
+\begin{assumption}[Uniform resets]\label{as:reset}
+Independently of all base attempts, every site has its own Poisson process
+of rate $\eps$. Each mark replaces the whole element of $S$ by a fresh
+uniform sample. We write $P_t^\eps$ for the semigroup. Its generator is
+\begin{equation}\label{eq:base}
+ L^\eps=L+\eps N_{\rm site},\qquad
+ N_{\rm site}g(\zeta)=\sum_x\left[\frac1{|S|}\sum_{a\in S}g(\zeta^{x,a})-g(\zeta)\right].
+\end{equation}
+\end{assumption}
+
+For a local $g$ only $x\in F$ contribute. Each change to a specified
+different state has rate at least $\eps/|S|$. Thus any prescribed finite
+modification is possible by a sequence of positive-rate moves. When a
+site stores several entries, one reset resamples \emph{all} of them at
+the same instant. The independent samples refer to the new values.
+The reset times within that site coincide.
+
+\subsection{What is observed}
+
+For a law $\mu$ and an observable $g$ write $\mu g=\int g\,\diff\mu$
+and $(P_t^\eps g)(\zeta)=\E_\zeta g(X_t)$. We identify a one-site function
+$f:S\to\mathbb C$ with $\zeta\mapsto f(\zeta_0)$ and require
+$\|f\|_\infty\le1$. In the construction each site stores eight grid
+angles $h_c$ and auxiliary finite data. Its observable will be
+\begin{equation}\label{eq:read}
+ f=\frac18\sum_{c\in\{0,1\}^3}e^{\ii h_c}.
+\end{equation}
+In the binary example we observe the bit itself. A law is spatially
+translation invariant if its image under every lattice shift equals
+itself.
+
+\begin{definition}[Period and Fourier signal]\label{def:signal}
+A law $\mu$ has period $p>0$ if $\mu P_p^\eps=\mu$. We call $p$ the
+fundamental period if no smaller positive time has this property.
+For frequency $\omega>0$ and horizon $T>0$ define
+\[
+ {\cal A}_T(\mu,f,\omega)=\frac1T\int_0^T
+ e^{-\ii\omega t}\mu P_t^\eps f\,\diff t .
+\]
+A deterministic preparation $\zeta$ means the law $\mathsf{Dir}_{\zeta}$.
+\end{definition}
+
+We choose $S,L,f,\omega,\eps_0$ first. For each $0<\eps\le\eps_0$
+we may then choose an initial law and a real amplitude $\mathcal M_\eps$.
+The lower bound on that amplitude must hold for the entire interval.
+The identity for the signal must hold for every $t\ge0$. In the planar
+question the same deterministic preparation is chosen before $\eps$.
+There we ask only about convergence of the one-site probabilities.
+
+\begin{assumption}[Comparison with a later time]\label{as:advance}
+For a process satisfying Assumption~\ref{as:base}, the initial law is
+translation invariant. For a fixed $\Delta_{\rm t}>0$ there are arbitrarily large times
+$t$ with a set $A_t\subseteq S$ such that
+$\Prob(X_{t+\Delta_{\rm t}}(0)\in A_t)\ge 3/4$. At time $t$, membership in $A_t$
+is counted as an error.
+\end{assumption}
+
+In this comparison one may include an independent reset process in
+the attempt rate and mix the two update kernels. The assumption
+requires no periodicity. The error convention compares the local state
+with an external time, so a region advancing together can have many
+errors even when its neighbours agree.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}P{.22\linewidth}P{.52\linewidth}P{.18\linewidth}@{}}
+\toprule
+Symbol & Meaning & Definition\\
+\midrule
+$B_R,D,\gamma$ & Lattice box, interaction radius, attempt rate & \S\ref{sec:setting}\\
+$\zeta,\mathsf{Dir}_{\zeta}$ & Configuration and its point mass & \S\ref{sec:setting}\\
+$\Delta_{\rm t},A_t$ & Time lead and set of advanced states & Assump.~\ref{as:advance}\\
+$N_{\rm in},\gamma_*$ & Input count and attempt rate bounds & \Lref{lem:paths}\\
+$L^\eps,P_t^\eps$ & Noisy generator and semigroup & \eqref{eq:base}\\
+$f,\mathcal M_\eps,\omega$ & Reading, amplitude, angular speed & \eqref{eq:read}, \Tref{thm:A}\\
+$X_j,Y_j$ & Two cubes indexed by a coarse site $j$ & \S\ref{sec:cubes}\\
+$\theta_x,z_x,M$ & Angle, unit spin, volume mean & \S\ref{sec:cubes}\\
+$\delta,m,\eta$ & Order tolerance, cutoff and correction weight & \S\S\ref{sec:cubes}, \ref{sec:transfer}\\
+$W,T_\lambda$ & Polynomial interaction and its diluted form & \S\ref{sec:cubes}\\
+$P_m,B,C,H$ & Face projection, two differences and upper kernel & \S\ref{sec:transfer}\\
+$g_j,\nabla G_j$ & Cube average and difference of plane modes & \S\ref{sec:infrared}\\
+$h,h_c,\ell$ & Grid angle, register angle and layer index & \S\S\ref{sec:flags}, \ref{sec:lattice}\\
+$a_X,a_Y,A_X,A_Y$ & Off and on weights at zero reset rate & Def.~\ref{def:flags}\\
+$X,Y,XY$ & Nonzero flag groups $10,01,11$ & \S\ref{sec:flags}\\
+$r,s,\chi$ & Reset weights and rate split & \S\S\ref{sec:flags}, \ref{sec:rates}\\
+$p(e),Z(e),\rho$ & Conditional weights, sum and reset distribution & \S\ref{sec:flags}\\
+$Q,U$ & Forward generator matrix and mass coefficients & \S\ref{sec:rates}\\
+$k_{\min},M_{\partial}$ & Rate margin and derivative bound & \Pref{prop:rates}\\
+$\pi_n,\sigma_\phi$ & Torus law and sampled layer at phase $\phi$ & \S\S\ref{sec:flags}, \ref{sec:sampling}\\
+$w,K_0,\mathsf H_j$ & Block width, strip parameter, band boundaries & \S\S\ref{sec:planar}, \ref{sec:bands}\\
+\bottomrule
+\end{tabular}
+\caption{Notation. Forward generator matrices act on probability columns and have zero column sums. Generators on observables act by the transpose convention.}
+\label{tab:notation}
+\end{table}
+
+\subsection{The cylinder equation determines the process}
+
+We record the local construction also for the intermediate dynamics,
+where the tables can vary periodically in space. We need a bound that
+continues to hold for large volumes and uniqueness after sampling.
+For the general construction and generator domain see Liggett
+\cite[Ch.~I, Thm.~3.9(a)--(d)]{Liggett}. Bounded rates and finite
+neighbourhoods give the uniform rate and influence bounds there.
+
+\newpage
+\begin{lemma}[Ordered paths]\label{lem:paths}
+Suppose each site uses at most $N_{\rm in}$ input sites, including itself,
+within distance $D$, and has attempts at rate at most $\gamma_*$. The
+probability of a backward dependence path of length $j$ from a finite
+set $F$ during time $t$ is bounded by
+\[
+ |F|(N_{\rm in}\gamma_* t)^j/j! .
+\]
+Consequently the graphical construction defines a Feller process.
+\end{lemma}
+\begin{proof}
+Uniformize at rate $\gamma_*$. Each potential path specifies a starting
+site and a sequence of at most $N_{\rm in}$ choices at each step. The
+expectation of the number of strictly ordered mark tuples for a given
+sequence is $(\gamma_* t)^j/j!$, by integration over the time simplex.
+Repeated sites use distinct marks and the same Poisson factorial
+moments. The union bound gives the claim.
+
+The probability tends to zero as $j\to\infty$. The backward tree
+from $F$ is finitely branching and almost surely finite, so its marks
+and the initial configuration determine the requested values.
+Using the same marks gives consistency and the semigroup property.
+For $g$ supported in $F$, truncation at depth $j$ changes its expectation by
+at most $2\|g\|_\infty$ times the displayed bound. This gives a
+uniform limit of local functions. As $t\downarrow0$, the probability
+of an attempt in $F$ is at most $|F|\gamma_* t$. Strong continuity and
+preservation of continuity extend to $C(\Omega)$ by density and
+contraction.
+\end{proof}
+
+\begin{lemma}[Uniqueness]\label{lem:unique}
+For the bounded local tables of \Lref{lem:paths}, let $\mathcal L$
+be their sum on local observables. A family of laws $\mu_t$ solving
+\[
+ \mu_t g=\mu_0g+\int_0^t\mu_s\mathcal Lg\,\diff s
+\]
+for all cylinder indicators is the graphical evolution of $\mu_0$.
+\end{lemma}
+\begin{proof}
+Let $F$ support $g$, and let $F^+$ be its union with all sites read by updates in $F$. In an
+interval of length $u$, two or more attempts in $F^+$ have probability
+$O_g(u^2)$. With just one there, only a mark in $F$ can change $g$,
+and its inputs still have their initial values. Conditioning on that
+mark gives $P_u g=g+u\mathcal Lg+O_g(u^2)$ in supremum norm.
+Applying $P_s$ and integrating the resulting derivative proves the
+equation for the graphical law.
+
+By linearity, iterate the equation on any local $g$ supported in $F$.
+Each ordered summand in $\mathcal L^k g$ has norm at most
+$(2\gamma_*)^k\|g\|_\infty$. At step $j+1$ there are at most $|F|+jN_{\rm in}$
+choices of the updated site, since each previous summand adds at most
+$N_{\rm in}$ sites. After $k$ integrations the absolute remainder is bounded by
+\[
+ \|g\|_\infty\frac{(2\gamma_* t)^k}{k!}
+ \prod_{j=0}^{k-1}(|F|+jN_{\rm in}).
+\]
+The ratio of consecutive bounds tends to $2\gamma_* t N_{\rm in}$. For
+$t<(2\gamma_*N_{\rm in})^{-1}$ the remainder vanishes with $k$ for every finite
+$F$. All solutions therefore agree on this common interval. Restarting
+the equation proves uniqueness for all times.
+\end{proof}

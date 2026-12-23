@@ -1,0 +1,130 @@
+\section[Two flags per site]{Two binary variables absorb the reset parameter}\label{sec:flags}
+
+The angular law must change when noise is added. We design the change
+locally, using one binary variable for each incident cube. Summing out
+these variables gives exactly the diluted weights already treated.
+Keeping them makes the local equations polynomial in the reset rate.
+
+\subsection{A layer with two incident cubes}
+
+Fix $W,\xi,m$ from \Pref{prop:order}. First use the two-periodic
+geometry of \eqref{eq:cubes}. Call this system one layer. For a grid
+size $q>2m+1$, let
+\[
+ \mathcal G_q=\{2\pi j/q:0\le j<q\},\qquad
+ \mathcal I=\{0,X,Y,XY\}=\{00,10,01,11\}
+\]
+in the indicated correspondence. Each site has an angle and a pair
+of bits, called flags. The first bit participates only in its $X$
+cube and the second only in its $Y$ cube. We initially allow the
+angles to vary continuously. Later each will be in $\mathcal G_q$.
+
+\begin{definition}[Flag weights]\label{def:flags}
+For a variable $e\ge0$, choose positive $a_X,a_Y,A_X,A_Y,r,s$ and give each
+site the product of its two flag weights
+\[
+ \begin{array}{c|cc}
+ &\text{off}&\text{on}\\ \hline
+ X&a_X+e&A_X+re\\
+ Y&a_Y+e&A_Y+se
+ \end{array}.
+\]
+On an $X$ cube whose eight first flags are all on, multiply by
+$(A_X W+re)/(A_X+re)$. On a $Y$ cube whose eight second flags are all
+on, multiply by $(A_Y W+se)/(A_Y+se)$. In each other case the
+corresponding multiplier is one. Let $\pi_n$ be the normalized
+torus law relative to Haar measure and counting measure on the flags,
+at the value of $e$ under consideration.
+\end{definition}
+
+\begin{lemma}[Summing the flags]\label{lem:dilution}
+The angle marginal of $\pi_n$ is the law of
+Definition~\ref{def:cubes} with
+\begin{align}
+ \lambda_X(e)&=\left(\frac{A_X+re}{a_X+e+A_X+re}\right)^8
+                  \frac{A_X}{A_X+re},\label{eq:lam}\\
+ \lambda_Y(e)&=\left(\frac{A_Y+se}{a_Y+e+A_Y+se}\right)^8
+                  \frac{A_Y}{A_Y+se}.\nonumber
+\end{align}
+One can fix $a_Y=1$, then $A_Y$, then $a_X>\max\{a_Y,A_Y\max(1,\max W)\}$,
+then $A_X$, so that for every subsequently fixed $r,s>0$ some
+$\eps_0>0$ has $1-\xi<\lambda_X(e),\lambda_Y(e)\le1$ on
+$[0,\eps_0]$.
+\end{lemma}
+\begin{proof}
+For fixed angles different cubes use disjoint sets of bits. The sum
+for an $X$ cube equals
+\[
+ (a_X+e+A_X+re)^8+(A_X+re)^7A_X(W-1).
+\]
+Divide by its angle-independent first term. The same argument on $Y$
+gives the second formula. Each fraction in \eqref{eq:lam} is at most
+one. At zero the two expressions are $(A_X/(a_X+A_X))^8$ and $(A_Y/(a_Y+A_Y))^8$.
+First choose $A_Y/a_Y$ sufficiently large for the second lower bound,
+then choose $a_X$ as stated and $A_X/a_X$ sufficiently large for the first.
+Continuity gives a common interval after $r,s$ are fixed.
+\end{proof}
+
+\subsection{The one-site conditional vector}
+
+Hold all sites except the centre fixed. At a trial central angle $h$
+define
+\[
+ x_h=\begin{cases}A_X W&\text{if the seven other first flags in its $X$ cube are on},\\
+                   A_X&\text{otherwise},\end{cases}
+\]
+where $W$ is evaluated at that angle and the seven fixed angles.
+Define $y_h$ using $A_Y$ and the $Y$ cube with the second flags.
+We use $x,y,z$ without an angular subscript for the grid averages of
+$x_h,y_h,x_hy_h$, respectively. These are positive and $z<a_X x$ since
+$y_h<a_X$. These scalar averages are local to the rate calculation.
+
+\begin{lemma}[Quadratic conditional masses]\label{lem:conditional}
+Write $u=a_X+e$, $v=a_Y+e$. For each $h\in\mathcal G_q$ the unnormalized
+masses are
+\begin{equation}\label{eq:p}
+ \begin{array}{ll}
+ p_{0h}=uv/q, & p_{Xh}=v(x_h+re)/q,\\
+ p_{Yh}=u(y_h+se)/q, & p_{XYh}=(x_h+re)(y_h+se)/q .
+ \end{array}
+\end{equation}
+Set $P_i(e)=\sum_h p_{ih}(e)$ and $Z(e)=\sum_iP_i(e)$.
+For continuous angles the conditional density at $(i,h)$ is
+$q p_{ih}(e)/Z(e)$ with the same formula evaluated continuously.
+In particular $\sum_{i,h}\partial_h p_{ih}(e)=0$, where each
+derivative acts only on its trial angle.
+\end{lemma}
+\begin{proof}
+If the first flag is on and the other seven are on, the factor
+$A_X+re$ cancels the denominator of the cube multiplier. Otherwise
+the on weight remains $A_X+re$. The same cancellation holds for the
+second flag. These products give \eqref{eq:p} on including the grid
+reference mass $1/q$.
+
+For each integer $k$ with $0<|k|<q$, the average of $e^{\ii kh}$ on
+the grid vanishes by the finite geometric series. The degree in $h$
+of each product in \eqref{eq:p} is at most $2m$. Grid averaging
+therefore equals Haar integration, also after a shift of the grid.
+This proves the continuous normalizer formula. The derivative has the
+same degree bound and zero integral.
+\end{proof}
+
+\subsection{The highest coefficient fixes the reset law}
+
+Use column vectors indexed by $(i,h)$. Let $p^{[j]}=[e^j]p$ denote
+the coefficient of $e^j$, and set
+\begin{equation}\label{eq:rho}
+ \rho_{ih}=\frac{(1,r,s,rs)_i}{q(1+r)(1+s)},\qquad
+ N=\rho\one^{\tr}-I .
+\end{equation}
+Here $\one$ is the vector of ones of the required length. The vector
+$p^{[2]}=(1+r)(1+s)\rho$ is independent of every neighbour, so
+$Np^{[2]}=0$. It follows that the proposed local evolution equation
+\begin{equation}\label{eq:flux}
+ (Q+eN)p(e)=-\omega\partial_h p(e)
+\end{equation}
+has degree at most two even though the generator contains a factor
+$e$. Our task is to choose the matrix $Q$ and a common $\omega>0$
+using only the three coefficient columns at each neighbourhood.
+The variable $e$ will be set to $\eps$ in the probability law and
+in the independent reset mechanism.

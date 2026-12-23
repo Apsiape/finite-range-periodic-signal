@@ -1,0 +1,175 @@
+\section[The infrared bound]{Reflection bounds the nonconstant modes}\label{sec:infrared}
+
+The crossing estimate controls adjacent fine planes, while the law is
+invariant under translation by two. We pass to the averages on the
+$X$ cubes, estimate differences of their transverse Fourier modes,
+and use reflection to control the sum of their correlations. A
+three-dimensional lattice sum then proves \Pref{prop:order}.
+
+\subsection{Coarse differences}
+
+For $u=\cos$ or $\sin$ let $g_j$ be its average on $X_j$. For
+$k\in (2\pi/n)(\Z/n\Z)^3$ use the unitary transform
+\[
+ \widehat g(k)=n^{-3/2}\sum_j e^{\ii k\cdot j}g_j.
+\]
+Choose a coordinate $i$, write $(j,U)$ for a coarse site with axial
+coordinate $j$, and write $k_\perp$ for the other two frequencies.
+Set
+\[
+ G_j=\frac1n\sum_U e^{\ii k_\perp\cdot U}g_{j,U},\qquad
+ \nabla G_j=G_j-G_{j+1},\qquad v_0=\E_n|\nabla G_0|^2 .
+\]
+The sequence is stationary under coarse translations along the axis.
+
+\begin{lemma}\label{lem:coarse}
+For each transverse mode $v_0\le\delta$.
+\end{lemma}
+\begin{proof}
+In fine plane $a$ form the sum $S_a$ with coefficient
+$e^{\ii k_\perp\cdot U}/(4n)$ on the four transverse sites of
+each tile $2U+\{0,1\}^2$. Their total squared coefficient norm is
+$4n^2/(4n)^2=1/4$. We have $G_j=(S_{2j}+S_{2j+1})/2$ and
+\[
+ \nabla G_0=\tfrac12(S_0-S_1)+(S_1-S_2)+\tfrac12(S_2-S_3).
+\]
+Each difference on the right has $L^2$ norm at most $\sqrt\delta/2$
+by \Pref{prop:plane}. The triangle inequality proves the claim.
+\end{proof}
+
+\subsection{Two cuts on the same torus}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.78cm,y=1cm]
+\fill[sea!8] (-.43,-.37) rectangle (6.43,.37);
+\fill[rust!8] (6.57,-.37) rectangle (13.43,.37);
+\foreach \a in {0,...,12}{\pgfmathtruncatemacro{\b}{mod(\a,2)}
+ \ifnum\b=0 \draw[sea,very thick] (\a,0)--++(1,0);
+ \else \draw[rust,very thick] (\a,0)--++(1,0);\fi}
+\draw[rust,very thick] (-.85,0)--(0,0) (13,0)--(13.85,0);
+\foreach \a in {0,...,13}{
+ \fill[ink] (\a,0) circle (2pt);
+ \pgfmathtruncatemacro{\planeid}{mod(\a+12,14)}
+ \node[below,font=\scriptsize] at (\a,-.45) {$\planeid$};}
+\foreach \a in {-.5,6.5,13.5}{\draw[ink,densely dashed,thick] (\a,-.96)--(\a,1.24);}
+\foreach \a in {2,3,4,5}{\draw[flow,ink!70] (\a,.14) to[out=66,in=114,looseness=.42] (13-\a,.14);}
+\draw[sea,thick] (2,-1)--(2,-1.15)--(5,-1.15)--(5,-1);
+\draw[rust,thick] (8,-1)--(8,-1.15)--(11,-1.15)--(11,-1);
+\node[note] at (3.5,-1.54) {$\nabla G_0$};
+\node[note] at (9.5,-1.54) {$-\nabla G_3$};
+\node[note] at (6.5,-1.54) {cut through $X$};
+\node[note] at (6.5,2.17) {$a\mapsto9-a\pmod{14}$};
+\end{tikzpicture}
+\caption{The fine coordinate cycle unrolled at a cut, with $n=7$ and $j'=3$. The two outer dashed lines denote the same cut through $Y$. The middle cut crosses $X$. The reflection reverses the two coarse planes in the difference.}
+\label{fig:cuts}
+\end{figure}
+
+\begin{lemma}[Sign of separated correlations]\label{lem:reflection}
+For $3\le j'\le n-3$ the number
+$\Gamma_{j'}=\E_n[\nabla G_0\overline{\nabla G_{j'}}]$ is real and nonpositive.
+\end{lemma}
+\begin{proof}
+Reflect the axial fine coordinate by
+$\vartheta(a)=2j'+3-a\bmod 2n$, fixing transverse coordinates.
+The two cuts lie after $j'+1$ and $j'+1+n$, both between fine planes.
+The half with representatives
+\[
+ j'+2-n,\ j'+3-n,\ \ldots,\ j'+1
+\]
+contains $0,1,2,3$ in the indicated range of $j'$. Reflection takes
+coarse plane $j$ to $j'+1-j$, exchanging its two internal fine planes.
+Hence $\nabla G_0\circ\vartheta=-\nabla G_{j'}$, since the transverse factors are
+unchanged.
+
+To check reflection positivity, the interior weights in one half
+are the reflected copies of those in the other by
+\Lref{lem:geometry}. Across either cut each crossing weight is a
+kernel between a face and its mirror. In every cut $W\succeq0$ by
+\Lref{lem:positive}. The constant kernel is rank-one positive
+semidefinite. Crucially, $0<\lambda_X,\lambda_Y\le1$, so
+$\lambda W+(1-\lambda)\cdot1\succeq0$ for the coefficient used at
+each crossing. When $n$ is odd the two cuts cross different families,
+and the argument applies separately to both.
+
+This is reflection through bonds in the sense of
+Biskup \cite[\S5.1, Def.~5.1]{Biskup}. Orient every crossing from the
+chosen half to its mirror and expand its kernel as
+$\sum_a v_a(l)\overline{v_a(r)}$. Finite Fourier support makes these
+spectral expansions pointwise. For a bounded function $b$ on this half, write $U_+$ for the interior weight
+and $V_{\mathbf a}$ for the product of the selected factors on this
+half, taking one index per tile on both cuts. With normalized Haar
+measure $\diff\theta_+$ on the half, the reflected interior gives
+\[
+ \E_n[b\,\overline{b\circ\vartheta}]
+ =\mathcal Z_n^{-1}\sum_{\mathbf a}
+       \left|\int b\,U_+ V_{\mathbf a}\,\diff\theta_+\right|^2\ge0 .
+\]
+Taking $b=\nabla G_0$ gives $-\Gamma_{j'}\ge0$.
+\end{proof}
+
+\begin{lemma}[Infrared inequality]\label{lem:infrared}
+For every axial direction $i$ and every $k$,
+\[
+ |1-e^{\ii k_i}|^2\E_n|\widehat g(k)|^2\le10\delta .
+\]
+\end{lemma}
+\begin{proof}
+The sum of all $\nabla G_j$ is zero. Consequently $\sum_{j'}\Gamma_{j'}=0$.
+For the five offsets $0,\pm1,\pm2$ use
+$|\Gamma_{j'}|\le v_0$ by Cauchy--Schwarz. All remaining terms are real
+and nonpositive by \Lref{lem:reflection}. The sum of their absolute
+values is therefore at most $5v_0$. This also covers $n=5$, when
+there are no remaining offsets. It follows that
+\[
+ \E_n\left|n^{-1/2}\sum_j e^{\ii k_i j} \nabla G_j\right|^2
+ =\sum_{j'} e^{-\ii k_i j'}\Gamma_{j'}
+ \le\sum_{j'}|\Gamma_{j'}|\le 10v_0 .
+\]
+The expression inside the absolute value on the left equals
+$(1-e^{-\ii k_i})\widehat g(k)$. Apply \Lref{lem:coarse}.
+\end{proof}
+
+\newpage
+\subsection{The zero mode retains the mass}
+
+\begin{lemma}[Lattice sum]\label{lem:shell}
+For $n\ge5$, with $\mathcal E(k)=\sum_i |1-e^{\ii k_i}|^2$,
+\[
+ \frac1{n^3}\sum_{k\ne0}\frac1{\mathcal E(k)}\le1,\qquad
+ \frac1{n^3}\sum_{k\ne0}\E_n|\widehat g(k)|^2\le30\delta .
+\]
+\end{lemma}
+\begin{proof}
+Use representatives $k=2\pi v/n$ with $-n/2<v_i\le n/2$.
+A shell $\|v\|_\infty=j$ has at most
+$(2j+1)^3-(2j-1)^3=24j^2+2$ points.
+On it one term in $\mathcal E$ is $4\sin^2(\pi j/n)\ge16j^2/n^2$
+by concavity of sine on $[0,\pi/2]$. The normalized sum is at most
+$26\lfloor n/2\rfloor/(16n)\le13/16$. Adding the three inequalities
+of \Lref{lem:infrared} and applying the first bound gives the second.
+\end{proof}
+
+\begin{proof}[Proof of \Pref{prop:order}]
+Let $\gamma_j=g_j^{\cos}+\ii g_j^{\sin}$ be the average unit spin in
+$X_j$. For nearest neighbours, \Pref{prop:plane} with a single
+nonzero coefficient gives $\E_n|z_x-z_y|^2\le2\delta$. A path of
+length at most three inside a cube and the triangle inequality in
+$L^2$ give a bound $18\delta$ for each pair in that cube. Thus
+\[
+ \E_n|\gamma_j|^2=1-\frac1{2\cdot8^2}
+   \sum_{x,y\in X_j}\E_n|z_x-z_y|^2\ge1-9\delta .
+\]
+Simultaneous angle negation preserves the law and changes only the
+sign of the sine component. In particular
+$\E_n[\widehat g^{\cos}(k)\overline{\widehat g^{\sin}(k)}]=0$.
+By \Lref{lem:shell} the normalized nonzero-mode contribution of
+$\gamma$ is at most $60\delta$. Since
+$\widehat\gamma(0)=n^{3/2}M$, Parseval gives
+\[
+ \E_n|M|^2=n^{-3}\sum_j\E_n|\gamma_j|^2-
+ n^{-3}\sum_{k\ne0}\E_n|\widehat\gamma(k)|^2
+ \ge1-9\delta-60\delta .
+\]
+This proves \eqref{eq:order} with the same cutoff at every volume.
+\end{proof}

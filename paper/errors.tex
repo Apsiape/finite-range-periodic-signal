@@ -1,0 +1,104 @@
+\section[Simultaneous errors]{A local change of speed advances a large region}\label{sec:errors}
+
+Under Assumptions~\ref{as:base} and~\ref{as:advance}, combine all
+attempts into one rate $\gamma_*>0$ per site. Speeding every site up by
+$1+\Delta_{\rm t}/R$ over $[t-R,t]$ has exactly the effect of running for an
+extra time $\Delta_{\rm t}$, since the transition rule is independent of time.
+We compare this change with the same acceleration confined to a box.
+
+\begin{lemma}[Localization of the acceleration]\label{lem:accelerate}
+There is an integer $a>1$ such that accelerating only $B_{aR}$
+during the last $R$ units of time changes the resulting law on $B_R$
+from the globally accelerated law by at most $c_1e^{-c_2R}$ in
+total variation, for constants $c_1,c_2>0$ and $R\ge1$, $t\ge R$.
+\end{lemma}
+\begin{proof}
+Couple the initial history and all attempts inside $B_{aR}$, using
+extra marks outside only for the global acceleration. If $D=0$ the
+restrictions agree. For $D>0$ a discrepancy requires a backward
+path of length at least $j_0=\lceil(a-1)R/D\rceil$ during the
+changed interval. By \Lref{lem:paths} its probability is at most
+\[
+ |B_R|\sum_{j\ge j_0}
+ \frac{\big[|B_D|\gamma_*(R+\Delta_{\rm t})\big]^j}{j!}.
+\]
+Choose $(a-1)/D>2\exp(1)|B_D|\gamma_*(1+\Delta_{\rm t})$. Each summand inside the sum
+is then at most $2^{-j}$. The polynomial factor $|B_R|$ is absorbed
+by reducing the decay exponent.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[sea!10] (-4.4,0) rectangle (4.4,2.55);
+\fill[sea!22] (-1.3,2.55)--(1.3,2.55)--(3.55,0)--(-3.55,0)--cycle;
+\draw[sea,thick] (-4.4,0) rectangle (4.4,2.55);
+\draw[ink,dashed] (-1.3,2.55)--(-3.55,0) (1.3,2.55)--(3.55,0);
+\draw[ink,very thick] (-1.3,2.55)--(1.3,2.55);
+\node[note] at (0,2.93) {observed box $B_R$};
+\node[note] at (0,-.43) {accelerated region $B_{aR}$};
+\node[note] at (0,.91) {backward dependence};
+\draw[flow] (-5.04,-.15)--(-5.04,2.91);
+\node[note,left] at (-5.12,0) {$t-R$};
+\node[note,left] at (-5.12,2.55) {$t$};
+\draw[rust,thick] (1.06,2.55)--(1.06,2.18)--(1.89,2.18)--(1.89,1.72)--(2.69,1.72)--(2.69,1.51)--(3.47,1.51)--(3.47,1.29)--(4.05,1.29)--(4.05,.98)--(4.86,.98);
+\node[note,right] at (4.48,.54) {exit};
+\end{tikzpicture}
+\caption{A spatial section of the comparison. A path leaving the larger box, such as the staircase shown, needs many ordered marks. The dashed lines indicate a likely range of dependence.}
+\label{fig:acceleration}
+\end{figure}
+
+\begin{lemma}[Cost of the change]\label{lem:cost}
+Let $\mathbb P_{\rm loc}$ denote the law of the locally accelerated
+diagram and $\mathbb P$ its ordinary law. For an event $\mathcal E_t$ of the
+history up to time $t$,
+\[
+ \mathbb P(\mathcal E_t)\ge\mathbb P_{\rm loc}(\mathcal E_t)^2
+       \exp\left(-\gamma_*|B_{aR}|\Delta_{\rm t}^2/R\right).
+\]
+\end{lemma}
+\begin{proof}
+Only the number $N_R$ of marks in the designated space-time region
+changes its distribution. Conditional on this count, their positions,
+times and random choices have the same law. Under $\mathbb P$ the
+count is Poisson with mean $\lambda_*=\gamma_*|B_{aR}|R$. The likelihood
+ratio and its second moment are
+\begin{align*}
+ \mathsf L_{\rm loc}&=\exp(-\gamma_*|B_{aR}|\Delta_{\rm t})(1+\Delta_{\rm t}/R)^{N_R},\\
+ \E \mathsf L_{\rm loc}^2
+ &=\exp\big(\lambda_*[(1+\Delta_{\rm t}/R)^2-1-2\Delta_{\rm t}/R]\big)
+ =\exp(\gamma_*|B_{aR}|\Delta_{\rm t}^2/R).
+\end{align*}
+Apply Cauchy--Schwarz to $\E[\mathsf L_{\rm loc}\one_{\mathcal E_t}]$.
+\end{proof}
+
+\begin{proof}[Proof of \Tref{thm:C}]
+Let $\mathcal E_t$ denote the event in \eqref{eq:wall}. Under global acceleration
+the expected fraction outside $A_t$ at time $t$ is at most $1/4$ by
+translation invariance and Assumption~\ref{as:advance}. Markov's
+inequality gives probability at least $1/2$ for $\mathcal E_t$.
+\Lref{lem:accelerate} gives $\mathbb P_{\rm loc}(\mathcal E_t)\ge1/3$ for large
+$R$, independently of the comparison time. By \Lref{lem:cost},
+\[
+ \mathbb P(\mathcal E_t)\ge\tfrac19\exp(-\gamma_*(2a+1)^d \Delta_{\rm t}^2R^{d-1}).
+\]
+A bound $\kappa^{|E'|}$ for simultaneous errors on each specified
+set $E'$ gives by a union bound over subsets of size
+$\lceil|B_R|/2\rceil$ the upper bound
+$(2\sqrt\kappa)^{|B_R|}$. For $\kappa<1/4$ this contradicts the lower
+bound as $R$ grows along the arbitrarily large comparison times.
+\end{proof}
+
+\begin{corollary}\label{cor:wall}
+In \Pref{prop:accurate} take $\alpha\le1/4$ and let $A_t$ consist of
+states whose register $0$ lies in the closed semicircle about
+$e^{\ii(\omega t+\pi)}$. The bound of \Tref{thm:C} applies at every
+$t\ge R_0$ with $\Delta_{\rm t}=\pi/\omega$, although the single-site error
+probability at time $t$ is at most $\alpha$.
+\end{corollary}
+\begin{proof}
+At time $t+\Delta_{\rm t}$ the advanced direction is the ideal one. Its complement
+requires an angular error greater than $\pi/2$, whereas at time $t$
+membership in $A_t$ requires an error of at least $\pi/2$.
+Use \eqref{eq:tail} at both times.
+\end{proof}

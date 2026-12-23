@@ -1,0 +1,112 @@
+\section[Main results]{Main results}\label{sec:results}
+
+\begin{mainthm}[A fixed-frequency periodic law]\label{thm:A}
+In dimension three there exist a finite alphabet $S$, a rule satisfying
+Assumption~\ref{as:base} with $D=1$, a one-site observable $f$ as in
+\eqref{eq:read} and constants $\omega,\eps_0>0$ such that under
+Assumption~\ref{as:reset}, for every $0<\eps\le\eps_0$ there exist a
+translation-invariant law $\nu_\eps$ and $\mathcal M_\eps\in[1/4,1]$ with
+\begin{equation}\label{eq:main}
+ \nu_\eps P_{2\pi/\omega}^\eps=\nu_\eps,\qquad
+ \nu_\eps P_t^\eps f=\mathcal M_\eps e^{\ii\omega t}\quad(t\ge0).
+\end{equation}
+The fundamental period is $2\pi/\omega$. For each such $\eps$ there
+is also a deterministic $\zeta$ for which
+$\lim_{T\to\infty}\mathcal A_T(\mathsf{Dir}_{\zeta},f,\omega)$ exists and has
+positive real part.
+\end{mainthm}
+
+The joint law and the amplitude may depend on $\eps$. Part~\ref{part:rotation}
+proves the theorem in \S\ref{sec:lattice}, using the order estimate
+of Part~\ref{part:order}. For a prescribed accuracy a different choice of
+the rule makes the amplitude arbitrarily close to one
+(\Pref{prop:accurate}).
+
+\begin{mainthm}[One planar preparation]\label{thm:B}
+In dimension two, take $S=\{0,1\}$ and at rate one replace a bit by the
+majority of itself and its eastern and northern neighbours. Under
+Assumptions~\ref{as:base} and~\ref{as:reset} there is one deterministic
+configuration $\zeta^\star$ such that for every sufficiently small
+$\eps>0$ there are successive disjoint intervals $I_j(\eps)$ tending to
+infinity, of lengths tending to infinity, on which
+\[
+ \sup_{t\in I_j(\eps)}
+ \Prob_{\zeta^\star}\{X_t(0)\ne (j\bmod 2)\}
+ \le d_0(\eps)+o_{j\to\infty}(1),\qquad
+ \lim_{\eps\downarrow0}d_0(\eps)=0 .
+\]
+In particular the one-site law fails to converge. For each such $\eps$
+there is a sequence $T_j\to\infty$ along which
+$\mathcal A_{T_j}(\mathsf{Dir}_{\zeta^\star},f,\omega)\to0$ for every
+$\omega>0$, where $f$ is the bit.
+\end{mainthm}
+
+The intervals come from diagonal bands in $\zeta^\star$. Their lengths
+exclude a periodic one-site law for this start. A nonzero limiting Fourier
+coefficient is also impossible for this reading. Sections~\ref{sec:planar}
+and~\ref{sec:bands} give the construction.
+
+\begin{mainthm}[Simultaneous errors at a prescribed time]\label{thm:C}
+Under Assumptions~\ref{as:base} and~\ref{as:advance}, there are constants
+$c,C>0$ and $R_0<\infty$ depending only on the rule, $d$ and $\Delta_{\rm t}$ such
+that at every comparison time $t$ and every integer $R_0\le R\le t$,
+\begin{equation}\label{eq:wall}
+ \Prob\left\{\sum_{x\in B_R}\one_{\{X_t(x)\in A_t\}}
+                  \ge |B_R|/2\right\}\ge c\exp(-C R^{d-1}).
+\end{equation}
+In particular no $0\le\kappa<1/4$ bounds the probability of errors on every
+specified finite set $E$ by $\kappa^{|E|}$ at all these times.
+\end{mainthm}
+
+The proof in \S\ref{sec:errors} compares two Poisson laws. It applies
+also to a single register in the high-accuracy version of \Tref{thm:A}.
+Section~\ref{sec:response} gives a separate necessary condition for any
+periodic orbit that can be seen locally.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}P{.23\linewidth}P{.4\linewidth}P{.29\linewidth}@{}}
+\toprule
+Choice & Role & Depends on\\
+\midrule
+$0<\delta<1/138$ & Plane variance bound, \S\ref{sec:infrared} & Desired loss of order\\
+$\beta,m,\eta,\xi$ & Heat parameter, cutoff, correction and dilution interval, \S\ref{sec:transfer} & $\delta$, in this order with $\eta=(1+m)^{-40}$\\
+$q>2m+1$ & Grid size, \S\ref{sec:flags} & $m$\\
+$a_Y,A_Y,a_X,A_X$ & Weights of the two bits, \S\ref{sec:flags} & $W,\xi$\\
+$\chi$ & Split of incoming rates, \S\ref{sec:rates} & All local neighbourhoods\\
+$s,\ r=s^2$ & Relative reset weights, \S\ref{sec:rates} & Previous choices\\
+$\tau,\omega$ & Internal rate, then speed, \S\ref{sec:rates} & Rate margins and derivative bound in \Pref{prop:rates}\\
+$\eps_0$ & Allowed resets, \S\ref{sec:flags} & $\xi,a_X,a_Y,A_X,A_Y,r,s$\\
+$K_0=128,\ w$ & Strip length parameter and block width, \S\ref{sec:planar} & $w$ depends on $\eps$\\
+\bottomrule
+\end{tabular}
+\caption{Order of the choices. The torus side $2n$ is free throughout the order estimate. The reset rate never enters the base table as an input.}
+\label{tab:choices}
+\end{table}
+
+\newpage
+\subsection{A test using a single frequency}
+
+The full return of a law in \Tref{thm:A} is stronger than an oscillation
+along a subsequence. For comparison, a sustained Fourier signal has the
+following direct interpretation on a compact state space.
+
+\begin{proposition}\label{prop:harmonic}
+If $\mathcal A_T(\mu,f,\omega)$ has a nonzero limit point as $T\to\infty$,
+some law invariant under $P_{2\pi/\omega}^\eps$ has a nonconstant
+expectation of $f$ along its orbit. Spatial translation invariance of
+$\mu$ passes to this law. Conversely, a periodic law with a nonconstant
+expectation has a nonzero harmonic, allowing $\bar f$ as well as $f$.
+\end{proposition}
+\begin{proof}
+Write $p_*=2\pi/\omega$. Rounding $T$ down to $Np_*$ changes the
+average by at most $2p_*/T$. Along a witnessing subsequence take a
+weak limit of $N^{-1}\sum_{j=0}^{N-1}\mu P_{jp_*}^\eps$. Telescoping
+and Feller continuity give invariance at $p_*$. Spatial shifts commute
+with the evolution. Averaging over one period against
+$e^{-\ii\omega t}$ and passing to the limit by bounded convergence
+recovers the nonzero coefficient. Conversely, uniqueness of the Fourier
+series in $L^2$ gives a nonzero harmonic of a continuous nonconstant
+periodic function. Conjugation changes a negative frequency to a
+positive one.
+\end{proof}

@@ -1,0 +1,153 @@
+\section[Translation invariance]{Eight registers restore translation invariance}\label{sec:lattice}
+
+A single layer distinguishes even and odd coordinates. To remove
+this dependence we keep all translates modulo two at each site. The
+base attempts can act separately on these registers. A uniform
+whole-site reset, however, occurs at one instant for all eight. We
+first track a marginal whose evolution is closed, and then recover a
+periodic joint law by averaging at returns of that marginal.
+
+\subsection{A rule specified by displacements}
+
+Let $S_{\rm reg}$ be the register alphabet with copies from
+Corollary~\ref{cor:copies}, and take $S=S_{\rm reg}^{\mathcal V}$.
+Use $c\in\mathcal V$ for the register at $x$, with vector arithmetic
+modulo two only where indicated. The two cubes, as sets of
+site-register pairs, are
+\begin{align}
+ \mathcal X(x,c)&=\{(x-c+v,v):v\in\mathcal V\},\label{eq:reg}\\
+ \mathcal Y(x,c)&=\{(x-(\one-c)+w,\one-w):w\in\mathcal V\}.\nonumber
+\end{align}
+Thus a displacement $d'$ calls for register $c+d'\bmod2$. Even the
+choice of which entries to read is independent of the absolute site.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.58cm,y=1.03cm]
+\foreach \j in {0,...,6}{
+ \node[note] at (\j,1.7) {$\j$};
+ \foreach \c in {0,1}{
+ \pgfmathtruncatemacro{\t}{mod(\j+\c,2)}
+ \ifnum\t=0 \fill[sea] (\j,\c) circle (3pt);
+ \else \fill[rust] (\j,\c) circle (3pt);\fi}}
+\foreach \j in {0,...,5}{
+ \pgfmathtruncatemacro{\t}{mod(\j,2)}
+ \draw[sea,thick] (\j,\t)--(\j+1,1-\t);
+ \draw[rust,thick,dashed] (\j,1-\t)--(\j+1,\t);}
+\node[note,left] at (-.28,1.7) {site};
+\node[note,left] at (-.28,1) {$c_i=1$};
+\node[note,left] at (-.28,0) {$c_i=0$};
+\node[sea,font=\small] at (1.3,-.68) {even $c_i-x_i$};
+\node[rust,font=\small] at (4.7,-.68) {odd $c_i-x_i$};
+\end{tikzpicture}
+\caption{Along one coordinate the register flips at each step. The two lines cross without joining. Taking the three coordinate parities gives eight layers. A reset at one site acts on both rows shown here.}
+\label{fig:registers}
+\end{figure}
+
+\begin{lemma}[Layer projections]\label{lem:layers}
+Formula \eqref{eq:reg} gives a translation-invariant rule of radius one
+when each register uses the lifted matrix $Q$ on its indicated cubes.
+For each $\ell\in(\Z/2\Z)^3$, projecting to
+$c-x=\ell\bmod2$ and forgetting copies gives the layer dynamics of
+\Pref{prop:layer} translated by $\ell$, including the prescribed resets.
+\end{lemma}
+\begin{proof}
+For a pair in $\mathcal X$ the register minus site equals $c-x$.
+In $\mathcal Y$ the difference is $2\one-2w-c-x$, congruent to
+$c-x$. Recomputing the same type of cube at any of its entries
+gives the identical anchor, respectively $x-c$ and $x-(\one-c)$.
+The first anchor is congruent to $\ell$ and the second to
+$\ell+\one$. Each layer thus contains exactly one register at each
+site with the claimed geometry. All displacements have sup norm at
+most one.
+
+Uniformize the lifted matrix with an attempt bound $\gamma_1$ common
+to the finite list. At a physical site use rate $8\gamma_1$, select
+one register uniformly and apply its transition kernel. This realizes
+the sum of the eight generators. At a separate rate-$\eps$ mark
+resample the whole element of $S$. Each projected layer sees independent
+marks across sites and a fresh register with distribution $\rho$ after
+forgetting copies. Its rates depend only on that projection.
+\end{proof}
+
+\subsection{Return of the joint distribution}
+
+\begin{lemma}[Averaging at returns]\label{lem:returns}
+There is a translation-invariant law $\nu_\eps$ on the physical system,
+invariant under $P_{p_*}^\eps$ for $p_*=2\pi/\omega$, whose projected
+layers have the respective translates of $\sigma_0$.
+\end{lemma}
+\begin{proof}
+Start the layers independently in those translated laws and give each
+projected state an independent uniform copy index. Denote this law by
+$\mu$. Translation by $d'$ takes layer $\ell$ to $\ell-d'$ modulo
+two and shifts its configuration by $d'$. The two possible translation
+vectors $\ell+d'$ and $\ell-d'$ agree modulo two. Since each layer
+law is invariant under even translations, the product is invariant
+under all translations.
+
+By \Lref{lem:layers} and \Pref{prop:layer}, the projected marginal at
+time $t$ is the corresponding translate of $\sigma_{\omega t}$.
+The shared reset times can correlate the layers. Instead of requiring
+the product to return, take a weak subsequential limit
+\[
+ \nu_\eps=\lim_{k\to\infty}\frac1{N_k}
+     \sum_{j=0}^{N_k-1}\mu P_{jp_*}^\eps,\qquad N_k\to\infty .
+\]
+Compactness gives a subsequence. Every summand has the required layer
+marginals, and every summand is translation invariant. Both properties
+pass to the limit. Applying $P_{p_*}^\eps$ changes the average by a
+difference of two probability laws divided by $N_k$. Feller continuity
+from \Lref{lem:paths} completes the proof.
+\end{proof}
+
+\subsection{Deterministic configurations}
+
+\begin{lemma}[A limiting Fourier coefficient]\label{lem:det}
+Suppose a law satisfies \eqref{eq:main}. For $\nu_\eps$-almost
+every $\zeta$ the time averages $\mathcal A_T(\mathsf{Dir}_{\zeta},f,\omega)$
+converge, and the mean of their limits is $\mathcal M_\eps$.
+\end{lemma}
+\begin{proof}
+Since $\nu_\eps P_{p_*}^\eps=\nu_\eps$, the Markov property makes the
+forward shift by $p_*$ measure preserving on the one-sided path space.
+Apply Birkhoff's pointwise ergodic theorem
+\cite[Thm.~1.14]{Walters} to the real and imaginary parts of
+\[
+ Y=\frac1{p_*}\int_0^{p_*}e^{-\ii\omega t}f(X_t(0))\,\diff t .
+\]
+Since $e^{-\ii\omega p_*}=1$, the orbit averages are exactly the
+path integrals divided by their total time at horizons $Np_*$.
+They converge almost surely and in $L^1$ by boundedness. Their
+expectation is $\mathcal M_\eps$.
+
+Disintegrating with respect to the initial configuration gives
+almost sure convergence on almost every conditional path law.
+Bounded convergence there gives convergence of the conditional
+expectations, the desired averages at $Np_*$. Rounding an arbitrary
+horizon down to a period multiple costs at most $2p_*/T$ for
+$T\ge p_*$. Another integration gives the asserted mean.
+\end{proof}
+
+\begin{proof}[Proof of \Tref{thm:A}]
+Choose the weight first, then the grid and flag weights as in
+\Lref{lem:dilution}. Use \Pref{prop:rates} to fix the rational reset
+weights, the internal jumps, the speed and the base matrices. Fix a
+common interval by \Lref{lem:dilution} and implement the lifted rule
+of \Lref{lem:layers}. None of these choices uses the subsequent
+value of $\eps$.
+
+For each allowed rate take the prepared law of \Lref{lem:returns}.
+Every projected register at the origin has mean spin
+$\mathcal M_\eps e^{\ii\omega t}$ by Propositions~\ref{prop:grid}
+and~\ref{prop:layer}. Averaging gives \eqref{eq:main}. Since
+$\mathcal M_\eps\ge1/4$, a positive return time must be a multiple of $p_*$.
+Finally \Lref{lem:det} gives a deterministic configuration with real
+part of the limiting coefficient at least $\mathcal M_\eps/2$.
+\end{proof}
+
+A convergent one-site law would give zero average at every nonzero
+frequency by splitting off its limiting expectation. Thus these
+deterministic starts give nonconvergence with a fixed-frequency
+witness. The argument does not identify a deterministic law on the
+periodic orbit.

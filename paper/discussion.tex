@@ -1,0 +1,60 @@
+\newpage
+\section[Discussion and outlook]{Discussion and outlook}\label{sec:discussion}
+
+On a finite torus the resets give a strictly positive transition
+matrix at any positive time. Its powers converge to stationarity.
+On the infinite lattice long-range order supplies a common direction,
+and the derivative identity moves every marginal with it. Neighbours
+can agree while advancing together against physical time
+(Corollary~\ref{cor:wall}), a distinction also relevant to asynchronous
+computation \cite{BS,Gacs}.
+
+\paragraph{The role of the Gibbs property.}
+In one layer the phases $\sigma_\phi$ and their stationary uniform
+mixture share the finite-range, non-null specification of
+\S\ref{sec:sampling}. The rates are bounded and local, so both decay
+conditions in K\"oppl \cite[Thms.~2.2--2.3]{K} hold with any exponent.
+In dimension three Theorem~2.3 applies directly to these two-periodic
+layers. For a real local observable with nonzero instantaneous derivative,
+the variance of its conditional mean given the exterior of $B_R$,
+after subtracting the tail conditional mean, is bounded below by a
+positive multiple of $1/R$ for all large $R$.
+One can also apply \cite[Thm.~2.6]{K} to a layer by grouping the
+eight sites of each $X$ cube. On this block lattice the phases, rates
+and specification are translation invariant. The stationary mixture is
+still Gibbs, and the rates remain local. Positive rates have a uniform
+lower bound at fixed $\eps$, and successive single-site resets realize
+every prescribed block change. These arguments supply no stationary
+Gibbs specification for the full dynamics with shared reset times.
+
+\subsection{Open questions}
+
+\paragraph{Preparation.}
+Does a nondegenerate i.i.d.\ start approach a phase of the orbit,
+possibly after a time shift? Is the translation-invariant stationary
+law unique for the full dynamics? How long does the signal persist in a finite box after a feasible preparation?
+
+\paragraph{The plane.}
+Does an autonomous finite-state finite-range process with positive
+resets admit a nonstationary translation-invariant periodic orbit on
+$\Z^2$? A planar version of the layer mechanism is impossible.
+The stationary Gibbs mixture would make every phase stationary by
+\cite[Thm.~2.2]{K}, even without translation invariance.
+The layers use the inverse-Laplacian sum in \Lref{lem:shell},
+which diverges in two dimensions. Corollary~\ref{cor:spread} leaves
+open how widely a planar response can spread. The bands in
+\Tref{thm:B} are inhomogeneous, and locality alone supplies no
+stationary Gibbs specification as required in \cite[Thm.~2.5]{K}.
+
+\paragraph{Sizes and perturbations.}
+What alphabet size, speed and reset interval can a small table
+achieve together? Can an orbit persist under perturbations of the base
+rates as well as changes of the uniform reset rate?
+
+\section*{How this work was done}
+\addcontentsline{toc}{section}{How this work was done}
+
+The proofs use finite-volume identities and weak limits.
+Appendix~\ref{sec:checks} separates exact rational checks of fluxes
+and rates from numerical checks of transfers and evolution.
+The infinite-volume results are analytic. No proof is formalized.
